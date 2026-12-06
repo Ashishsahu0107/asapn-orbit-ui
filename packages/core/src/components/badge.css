@@ -1,0 +1,290 @@
+/* ==========================================================================
+   ASAPN UI Core — Badge Component System
+   Standalone, token-driven badge styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-badge {
+    --_bdg-bg: var(--color-surface-soft);
+    --_bdg-color: var(--color-text-muted);
+    --_bdg-border: var(--color-border);
+    --_bdg-accent: var(--color-text-muted);
+    --_bdg-px: var(--space-2-5);
+    --_bdg-py: 3px;
+    --_bdg-font-size: var(--text-2sm);
+    --_bdg-radius: var(--radius-full);
+    --_bdg-gap: var(--space-1-5);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_bdg-gap);
+    max-width: 100%;
+    padding: var(--_bdg-py) var(--_bdg-px);
+    border: var(--border-width-thin) solid var(--_bdg-border);
+    border-radius: var(--_bdg-radius);
+    background-color: var(--_bdg-bg);
+    color: var(--_bdg-color);
+    font-family: var(--font-body);
+    font-size: var(--_bdg-font-size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-none);
+    white-space: nowrap;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  /* Interactive Badge */
+  .asapn-badge-interactive {
+    cursor: pointer;
+  }
+
+  .asapn-badge-interactive:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+  }
+
+  .asapn-badge-interactive:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-badge-xs {
+    --_bdg-px: var(--space-1-5);
+    --_bdg-py: 2px;
+    --_bdg-font-size: var(--text-2xs);
+    --_bdg-gap: var(--space-1);
+  }
+
+  .asapn-badge-sm {
+    --_bdg-px: var(--space-2);
+    --_bdg-py: 3px;
+    --_bdg-font-size: var(--text-xs);
+    --_bdg-gap: var(--space-1);
+  }
+
+  .asapn-badge-md {
+    --_bdg-px: var(--space-2-5);
+    --_bdg-py: 4px;
+    --_bdg-font-size: var(--text-2sm);
+    --_bdg-gap: var(--space-1-5);
+  }
+
+  .asapn-badge-lg {
+    --_bdg-px: var(--space-3);
+    --_bdg-py: 5px;
+    --_bdg-font-size: var(--text-sm);
+    --_bdg-gap: var(--space-1-5);
+  }
+
+  /* ------------------------------------------------------------------------
+     Shapes
+     ------------------------------------------------------------------------ */
+  .asapn-badge-pill {
+    --_bdg-radius: var(--radius-full);
+  }
+
+  .asapn-badge-rounded {
+    --_bdg-radius: var(--radius-sm);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Soft (Default)
+     ------------------------------------------------------------------------ */
+  .asapn-badge-soft.asapn-badge-primary {
+    --_bdg-bg: var(--color-primary-soft);
+    --_bdg-color: var(--color-primary);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-primary);
+  }
+
+  .asapn-badge-soft.asapn-badge-secondary {
+    --_bdg-bg: var(--color-surface-soft);
+    --_bdg-color: var(--color-text);
+    --_bdg-border: var(--color-border);
+    --_bdg-accent: var(--color-text-muted);
+  }
+
+  .asapn-badge-soft.asapn-badge-success {
+    --_bdg-bg: var(--color-success-soft);
+    --_bdg-color: var(--color-success);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-success);
+  }
+
+  .asapn-badge-soft.asapn-badge-warning {
+    --_bdg-bg: var(--color-warning-soft);
+    --_bdg-color: var(--color-warning);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-warning);
+  }
+
+  .asapn-badge-soft.asapn-badge-danger {
+    --_bdg-bg: var(--color-danger-soft);
+    --_bdg-color: var(--color-danger);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-danger);
+  }
+
+  .asapn-badge-soft.asapn-badge-info {
+    --_bdg-bg: var(--color-info-soft);
+    --_bdg-color: var(--color-info);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-info);
+  }
+
+  .asapn-badge-soft.asapn-badge-neutral {
+    --_bdg-bg: var(--color-surface-soft);
+    --_bdg-color: var(--color-text-muted);
+    --_bdg-border: transparent;
+    --_bdg-accent: var(--color-text-subtle);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Solid
+     ------------------------------------------------------------------------ */
+  .asapn-badge-solid.asapn-badge-primary {
+    --_bdg-bg: var(--color-primary);
+    --_bdg-color: var(--color-text-on-primary);
+    --_bdg-border: var(--color-primary);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-secondary {
+    --_bdg-bg: var(--color-text);
+    --_bdg-color: var(--color-bg);
+    --_bdg-border: var(--color-text);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-success {
+    --_bdg-bg: var(--color-success);
+    --_bdg-color: var(--color-text-on-success);
+    --_bdg-border: var(--color-success);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-warning {
+    --_bdg-bg: var(--color-warning);
+    --_bdg-color: var(--color-text-on-warning);
+    --_bdg-border: var(--color-warning);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-danger {
+    --_bdg-bg: var(--color-danger);
+    --_bdg-color: var(--color-text-on-danger);
+    --_bdg-border: var(--color-danger);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-info {
+    --_bdg-bg: var(--color-info);
+    --_bdg-color: var(--color-text-on-info);
+    --_bdg-border: var(--color-info);
+    --_bdg-accent: currentColor;
+  }
+
+  .asapn-badge-solid.asapn-badge-neutral {
+    --_bdg-bg: var(--color-text-muted);
+    --_bdg-color: var(--color-bg);
+    --_bdg-border: var(--color-text-muted);
+    --_bdg-accent: currentColor;
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Outline
+     ------------------------------------------------------------------------ */
+  .asapn-badge-outline {
+    --_bdg-bg: transparent;
+  }
+
+  .asapn-badge-outline.asapn-badge-primary {
+    --_bdg-color: var(--color-primary);
+    --_bdg-border: var(--color-primary);
+    --_bdg-accent: var(--color-primary);
+  }
+
+  .asapn-badge-outline.asapn-badge-secondary {
+    --_bdg-color: var(--color-text);
+    --_bdg-border: var(--color-border-strong);
+    --_bdg-accent: var(--color-text-muted);
+  }
+
+  .asapn-badge-outline.asapn-badge-success {
+    --_bdg-color: var(--color-success);
+    --_bdg-border: var(--color-success);
+    --_bdg-accent: var(--color-success);
+  }
+
+  .asapn-badge-outline.asapn-badge-warning {
+    --_bdg-color: var(--color-warning);
+    --_bdg-border: var(--color-warning);
+    --_bdg-accent: var(--color-warning);
+  }
+
+  .asapn-badge-outline.asapn-badge-danger {
+    --_bdg-color: var(--color-danger);
+    --_bdg-border: var(--color-danger);
+    --_bdg-accent: var(--color-danger);
+  }
+
+  .asapn-badge-outline.asapn-badge-info {
+    --_bdg-color: var(--color-info);
+    --_bdg-border: var(--color-info);
+    --_bdg-accent: var(--color-info);
+  }
+
+  .asapn-badge-outline.asapn-badge-neutral {
+    --_bdg-color: var(--color-text-muted);
+    --_bdg-border: var(--color-border-strong);
+    --_bdg-accent: var(--color-text-subtle);
+  }
+
+  /* ------------------------------------------------------------------------
+     Dot, Icons & Dismiss Button
+     ------------------------------------------------------------------------ */
+  .asapn-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--_bdg-accent);
+    flex-shrink: 0;
+  }
+
+  .asapn-badge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .asapn-badge-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px;
+    margin-right: -2px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: currentColor;
+    opacity: 0.75;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .asapn-badge-close:hover {
+    opacity: 1;
+  }
+
+  .asapn-badge-close:focus-visible {
+    opacity: 1;
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 1px;
+  }
+}

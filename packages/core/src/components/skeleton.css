@@ -1,0 +1,206 @@
+/* ==========================================================================
+   ASAPN UI Core — Skeleton Component System
+   Standalone, token-driven loading placeholders for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-skeleton {
+    --_sk-bg: var(--color-surface-soft);
+    --_sk-highlight: var(--color-border);
+    --_sk-radius: var(--radius-sm);
+    --_sk-duration: 1.5s;
+
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--_sk-bg);
+    border-radius: var(--_sk-radius);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .asapn-skeleton-inline {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* ------------------------------------------------------------------------
+     Shapes / Variants
+     ------------------------------------------------------------------------ */
+  .asapn-skeleton-default,
+  .asapn-skeleton-rectangle {
+    --_sk-radius: var(--radius-sm);
+  }
+
+  .asapn-skeleton-rounded {
+    --_sk-radius: var(--radius-xl);
+  }
+
+  .asapn-skeleton-circle {
+    --_sk-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .asapn-skeleton-text {
+    --_sk-radius: var(--radius-sm);
+    width: 100%;
+    height: 14px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Animation Speeds
+     ------------------------------------------------------------------------ */
+  .asapn-skeleton-speed-slow {
+    --_sk-duration: 2.2s;
+  }
+
+  .asapn-skeleton-speed-normal {
+    --_sk-duration: 1.5s;
+  }
+
+  .asapn-skeleton-speed-fast {
+    --_sk-duration: 0.9s;
+  }
+
+  /* ------------------------------------------------------------------------
+     Animations
+     ------------------------------------------------------------------------ */
+  .asapn-skeleton-pulse {
+    animation: asapn-skeleton-pulse var(--_sk-duration) ease-in-out infinite;
+  }
+
+  .asapn-skeleton-shimmer::after,
+  .asapn-skeleton-wave::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .asapn-skeleton-shimmer::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--_sk-highlight) 50%,
+      transparent 100%
+    );
+    animation: asapn-skeleton-shimmer var(--_sk-duration) ease-in-out infinite;
+  }
+
+  .asapn-skeleton-wave::after {
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      var(--_sk-highlight) 50%,
+      transparent 80%
+    );
+    animation: asapn-skeleton-shimmer calc(var(--_sk-duration) * 1.15) linear infinite;
+  }
+
+  /* ------------------------------------------------------------------------
+     Composition Patterns
+     ------------------------------------------------------------------------ */
+  .asapn-skeleton-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .asapn-skeleton-group-col {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .asapn-skeleton-text-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .asapn-skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: var(--border-default);
+    border-radius: var(--radius-card);
+  }
+
+  .asapn-skeleton-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .asapn-skeleton-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+  }
+
+  .asapn-skeleton-table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+    width: 100%;
+  }
+
+  .asapn-skeleton-table-row {
+    display: grid;
+    grid-template-columns: repeat(var(--_sk-cols, 4), minmax(0, 1fr));
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .asapn-skeleton-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Keyframes & Reduced Motion
+     ------------------------------------------------------------------------ */
+  @keyframes asapn-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes asapn-skeleton-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-skeleton-pulse {
+      animation: none;
+    }
+
+    .asapn-skeleton-shimmer::after,
+    .asapn-skeleton-wave::after {
+      animation: none;
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,273 @@
+/* ==========================================================================
+   ASAPN UI Core — Tabs Component System
+   Standalone, token-driven tabs styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-tabs-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .asapn-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-family: var(--font-body);
+  }
+
+  .asapn-tabs-vertical {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .asapn-tabs-list {
+    --_tab-py: var(--space-2);
+    --_tab-px: var(--space-3-5);
+    --_tab-font-size: var(--text-sm);
+    --_tab-gap: var(--space-2);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .asapn-tabs-vertical .asapn-tabs-list {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 180px;
+    overflow-x: visible;
+    border-right: var(--border-default);
+    padding-right: var(--space-2);
+  }
+
+  /* Alignment */
+  .asapn-tabs-align-start { justify-content: flex-start; }
+  .asapn-tabs-align-center { justify-content: center; }
+  .asapn-tabs-align-end { justify-content: flex-end; }
+
+  /* Sizes */
+  .asapn-tabs-sm {
+    --_tab-py: var(--space-1-5);
+    --_tab-px: var(--space-2-5);
+    --_tab-font-size: var(--text-2sm);
+    --_tab-gap: var(--space-1-5);
+  }
+
+  .asapn-tabs-md {
+    --_tab-py: var(--space-2);
+    --_tab-px: var(--space-3-5);
+    --_tab-font-size: var(--text-sm);
+    --_tab-gap: var(--space-2);
+  }
+
+  .asapn-tabs-lg {
+    --_tab-py: var(--space-2-5);
+    --_tab-px: var(--space-4-5);
+    --_tab-font-size: var(--text-md);
+    --_tab-gap: var(--space-2);
+  }
+
+  /* Trigger */
+  .asapn-tabs-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_tab-gap);
+    padding: var(--_tab-py) var(--_tab-px);
+    max-width: 100%;
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--_tab-font-size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-none);
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color var(--transition-fast), background-color var(--transition-fast),
+      border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .asapn-tabs-full .asapn-tabs-trigger {
+    flex: 1 1 0%;
+  }
+
+  .asapn-tabs-trigger:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--color-text);
+  }
+
+  .asapn-tabs-trigger:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .asapn-tabs-trigger:disabled,
+  .asapn-tabs-trigger[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .asapn-tabs-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .asapn-tabs-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Variant: Underline
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-underline.asapn-tabs-list {
+    border-bottom: var(--border-default);
+    gap: var(--space-2);
+  }
+
+  .asapn-tabs-underline .asapn-tabs-trigger {
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    border-bottom: var(--border-width-medium) solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .asapn-tabs-underline .asapn-tabs-trigger[aria-selected="true"],
+  .asapn-tabs-underline .asapn-tabs-trigger-active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variant: Pill
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-pill .asapn-tabs-trigger {
+    border-radius: var(--radius-full);
+  }
+
+  .asapn-tabs-pill .asapn-tabs-trigger[aria-selected="true"],
+  .asapn-tabs-pill .asapn-tabs-trigger-active {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variant: Enclosed
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-enclosed.asapn-tabs-list {
+    border-bottom: var(--border-default);
+    gap: var(--space-1);
+  }
+
+  .asapn-tabs-enclosed .asapn-tabs-trigger {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    margin-bottom: -1px;
+  }
+
+  .asapn-tabs-enclosed .asapn-tabs-trigger[aria-selected="true"],
+  .asapn-tabs-enclosed .asapn-tabs-trigger-active {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+    border-bottom-color: var(--color-surface);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variant: Vertical
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-vertical-list .asapn-tabs-trigger {
+    justify-content: flex-start;
+    border-radius: var(--radius-md);
+  }
+
+  .asapn-tabs-vertical-list .asapn-tabs-trigger[aria-selected="true"],
+  .asapn-tabs-vertical-list .asapn-tabs-trigger-active {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variant: Segmented
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-segmented.asapn-tabs-list {
+    padding: var(--space-1);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-soft);
+    width: fit-content;
+  }
+
+  .asapn-tabs-segmented.asapn-tabs-full {
+    width: 100%;
+  }
+
+  .asapn-tabs-segmented .asapn-tabs-trigger[aria-selected="true"],
+  .asapn-tabs-segmented .asapn-tabs-trigger-active {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-xs);
+  }
+
+  /* ------------------------------------------------------------------------
+     Tab Panels
+     ------------------------------------------------------------------------ */
+  .asapn-tabs-panels {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .asapn-tabs-panel {
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    animation: asapn-tabs-in var(--transition-fast);
+  }
+
+  .asapn-tabs-panel:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 640px) {
+    .asapn-tabs-vertical {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .asapn-tabs-vertical .asapn-tabs-list {
+      width: 100%;
+      min-width: 0;
+      flex-direction: row;
+      overflow-x: auto;
+      border-right: 0;
+      border-bottom: var(--border-default);
+      padding-right: 0;
+      padding-bottom: var(--space-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-tabs-panel {
+      animation: none;
+    }
+  }
+}

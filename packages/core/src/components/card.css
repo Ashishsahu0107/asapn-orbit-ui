@@ -1,0 +1,246 @@
+/* ==========================================================================
+   ASAPN UI Core — Card Component System
+   Standalone, token-driven card styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-card {
+    --_crd-bg: var(--color-surface);
+    --_crd-border: var(--color-border);
+    --_crd-shadow: none;
+    --_crd-p: var(--space-5);
+    --_crd-radius: var(--radius-xl);
+    --_crd-gap: var(--space-3-5);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: var(--border-width-thin) solid var(--_crd-border);
+    border-radius: var(--_crd-radius);
+    background-color: var(--_crd-bg);
+    color: var(--color-text);
+    box-shadow: var(--_crd-shadow);
+    font-family: var(--font-body);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      transform var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-card-default {
+    --_crd-bg: var(--color-surface);
+    --_crd-border: var(--color-border);
+  }
+
+  .asapn-card-bordered {
+    --_crd-bg: var(--color-surface);
+    --_crd-border: var(--color-border-strong);
+  }
+
+  .asapn-card-elevated {
+    --_crd-bg: var(--color-surface-elevated);
+    --_crd-border: var(--color-border);
+    --_crd-shadow: var(--shadow-md);
+  }
+
+  .asapn-card-outlined {
+    --_crd-bg: transparent;
+    --_crd-border: var(--color-border-strong);
+  }
+
+  .asapn-card-interactive {
+    cursor: pointer;
+  }
+
+  .asapn-card-interactive:hover {
+    border-color: var(--color-primary-border-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .asapn-card-interactive:active {
+    transform: translateY(0);
+  }
+
+  .asapn-card-interactive:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-card-sm {
+    --_crd-p: var(--space-3-5);
+    --_crd-gap: var(--space-2-5);
+    --_crd-radius: var(--radius-lg);
+  }
+
+  .asapn-card-md {
+    --_crd-p: var(--space-5);
+    --_crd-gap: var(--space-3-5);
+    --_crd-radius: var(--radius-xl);
+  }
+
+  .asapn-card-lg {
+    --_crd-p: var(--space-6);
+    --_crd-gap: var(--space-4);
+    --_crd-radius: var(--radius-2xl);
+  }
+
+  .asapn-card-xl {
+    --_crd-p: var(--space-8);
+    --_crd-gap: var(--space-5);
+    --_crd-radius: var(--radius-3xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     Padding & Radius Overrides
+     ------------------------------------------------------------------------ */
+  .asapn-card-p-none { --_crd-p: var(--space-0); }
+  .asapn-card-p-sm { --_crd-p: var(--space-3-5); }
+  .asapn-card-p-md { --_crd-p: var(--space-5); }
+  .asapn-card-p-lg { --_crd-p: var(--space-6); }
+
+  .asapn-card-radius-sm { --_crd-radius: var(--radius-sm); }
+  .asapn-card-radius-md { --_crd-radius: var(--radius-md); }
+  .asapn-card-radius-lg { --_crd-radius: var(--radius-lg); }
+  .asapn-card-radius-xl { --_crd-radius: var(--radius-2xl); }
+
+  /* ------------------------------------------------------------------------
+     Orientations
+     ------------------------------------------------------------------------ */
+  .asapn-card-vertical {
+    flex-direction: column;
+  }
+
+  .asapn-card-horizontal {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .asapn-card-horizontal .asapn-card-body-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ------------------------------------------------------------------------
+     Subcomponents: Header, Content, Footer & Media
+     ------------------------------------------------------------------------ */
+  .asapn-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--_crd-p) var(--_crd-p) var(--space-0);
+  }
+
+  .asapn-card-header-main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .asapn-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .asapn-card-title {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-card-description {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-card-content {
+    flex: 1 1 auto;
+    padding: var(--_crd-p);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+  }
+
+  .asapn-card-header + .asapn-card-content {
+    padding-top: var(--_crd-gap);
+  }
+
+  .asapn-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3-5) var(--_crd-p);
+    border-top: var(--border-default);
+    background-color: var(--color-surface-soft);
+  }
+
+  /* Media Placements */
+  .asapn-card-media {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .asapn-card-horizontal .asapn-card-media {
+    width: 200px;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .asapn-card-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .asapn-card-bg-content {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  @media (max-width: 640px) {
+    .asapn-card-horizontal {
+      flex-direction: column;
+    }
+
+    .asapn-card-horizontal .asapn-card-media {
+      width: 100%;
+      height: 160px;
+    }
+  }
+}

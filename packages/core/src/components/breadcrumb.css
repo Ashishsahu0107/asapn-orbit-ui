@@ -1,0 +1,346 @@
+/* ==========================================================================
+   ASAPN UI Core — Breadcrumb Component System
+   Standalone, token-driven breadcrumb styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-breadcrumb {
+    --_bc-font-size: var(--text-sm);
+    --_bc-gap: var(--space-1-5);
+    --_bc-item-px: var(--space-1-5);
+    --_bc-item-py: var(--space-1);
+    --_bc-radius: var(--radius-md);
+    --_bc-label-max: 24ch;
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-size: var(--_bc-font-size);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-sm {
+    --_bc-font-size: var(--text-xs);
+    --_bc-gap: var(--space-1);
+    --_bc-item-px: var(--space-1);
+    --_bc-item-py: var(--space-0-5);
+    --_bc-radius: var(--radius-sm);
+  }
+
+  .asapn-breadcrumb-md {
+    --_bc-font-size: var(--text-sm);
+    --_bc-gap: var(--space-1-5);
+    --_bc-item-px: var(--space-1-5);
+    --_bc-item-py: var(--space-1);
+    --_bc-radius: var(--radius-md);
+  }
+
+  .asapn-breadcrumb-lg {
+    --_bc-font-size: var(--text-base);
+    --_bc-gap: var(--space-2);
+    --_bc-item-px: var(--space-2);
+    --_bc-item-py: var(--space-1-5);
+    --_bc-radius: var(--radius-lg);
+  }
+
+  /* ------------------------------------------------------------------------
+     List & Layout
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_bc-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .asapn-breadcrumb-compact .asapn-breadcrumb-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .asapn-breadcrumb-compact .asapn-breadcrumb-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .asapn-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--space-1);
+  }
+
+  /* ------------------------------------------------------------------------
+     Links, Current Page & Labels
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-link,
+  .asapn-breadcrumb-page {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-width: 0;
+    padding: var(--_bc-item-py) var(--_bc-item-px);
+    border-radius: var(--_bc-radius);
+    font-size: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .asapn-breadcrumb-link {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    background-color: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .asapn-breadcrumb-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-breadcrumb-link:active {
+    color: var(--color-primary-strong);
+  }
+
+  .asapn-breadcrumb-link:focus-visible {
+    outline: none;
+    color: var(--color-text);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .asapn-breadcrumb-link[aria-disabled="true"],
+  .asapn-breadcrumb-link-disabled {
+    color: var(--color-text-subtle);
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .asapn-breadcrumb-page {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    cursor: default;
+  }
+
+  .asapn-breadcrumb-label {
+    display: inline-block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .asapn-breadcrumb-truncate .asapn-breadcrumb-label {
+    max-width: var(--_bc-label-max);
+  }
+
+  .asapn-breadcrumb-icon-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  /* ------------------------------------------------------------------------
+     Separator
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-text-subtle);
+    font-size: inherit;
+    user-select: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-minimal .asapn-breadcrumb-link {
+    padding-inline: var(--space-0-5);
+  }
+
+  .asapn-breadcrumb-minimal .asapn-breadcrumb-link:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+
+  .asapn-breadcrumb-minimal .asapn-breadcrumb-page {
+    padding-inline: var(--space-0-5);
+  }
+
+  .asapn-breadcrumb-pill {
+    --_bc-radius: var(--radius-pill);
+    --_bc-item-px: var(--space-2-5);
+  }
+
+  .asapn-breadcrumb-pill .asapn-breadcrumb-link {
+    background-color: var(--color-surface-soft);
+    border-color: var(--color-border);
+  }
+
+  .asapn-breadcrumb-pill .asapn-breadcrumb-link:hover {
+    background-color: var(--color-primary-soft);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary-strong);
+  }
+
+  .asapn-breadcrumb-pill .asapn-breadcrumb-page {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+    border: 1px solid var(--color-primary-border);
+  }
+
+  .asapn-breadcrumb-contained .asapn-breadcrumb-list {
+    display: inline-flex;
+    padding: var(--space-1-5) var(--space-3);
+    background-color: var(--color-surface-soft);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+  }
+
+  .asapn-breadcrumb-icon .asapn-breadcrumb-icon-slot {
+    color: var(--color-primary);
+  }
+
+  .asapn-breadcrumb-icon .asapn-breadcrumb-link:hover .asapn-breadcrumb-icon-slot {
+    color: var(--color-primary-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     Collapsed Ellipsis & Dropdown Menu
+     ------------------------------------------------------------------------ */
+  .asapn-breadcrumb-ellipsis-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .asapn-breadcrumb-ellipsis-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--_bc-item-py) var(--space-2);
+    border: var(--border-default);
+    border-radius: var(--_bc-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .asapn-breadcrumb-ellipsis-btn:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-soft);
+    border-color: var(--color-border-strong);
+  }
+
+  .asapn-breadcrumb-ellipsis-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .asapn-breadcrumb-menu {
+    position: absolute;
+    top: calc(100% + var(--space-1-5));
+    left: 0;
+    z-index: var(--z-dropdown, 50);
+    min-width: 180px;
+    max-width: 280px;
+    padding: var(--space-1);
+    margin: 0;
+    list-style: none;
+    background-color: var(--color-surface-elevated);
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0-5);
+  }
+
+  .asapn-breadcrumb-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-1-5) var(--space-2-5);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .asapn-breadcrumb-menu-item:hover {
+    background-color: var(--color-surface-soft);
+    color: var(--color-primary);
+  }
+
+  .asapn-breadcrumb-menu-item:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .asapn-breadcrumb-menu-item[aria-disabled="true"] {
+    color: var(--color-text-subtle);
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive & Reduced Motion
+     ------------------------------------------------------------------------ */
+  @media (max-width: 640px) {
+    .asapn-breadcrumb {
+      --_bc-label-max: 14ch;
+    }
+
+    .asapn-breadcrumb-label {
+      max-width: var(--_bc-label-max);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-breadcrumb-link,
+    .asapn-breadcrumb-page,
+    .asapn-breadcrumb-ellipsis-btn,
+    .asapn-breadcrumb-menu-item {
+      transition: none;
+    }
+  }
+}

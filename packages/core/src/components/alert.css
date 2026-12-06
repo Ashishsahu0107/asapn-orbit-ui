@@ -1,0 +1,305 @@
+/* ==========================================================================
+   ASAPN UI Core — Alert Component System
+   Standalone, token-driven alert styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-alert-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .asapn-alert {
+    --_alt-bg: var(--color-info-soft);
+    --_alt-color: var(--color-text);
+    --_alt-muted: var(--color-text-muted);
+    --_alt-accent: var(--color-info);
+    --_alt-border: transparent;
+    --_alt-p: var(--space-3-5);
+    --_alt-gap: var(--space-3);
+    --_alt-radius: var(--radius-lg);
+    --_alt-title-size: var(--text-md);
+    --_alt-desc-size: var(--text-sm);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--_alt-gap);
+    width: 100%;
+    max-width: 100%;
+    padding: var(--_alt-p);
+    border: var(--border-width-thin) solid var(--_alt-border);
+    border-radius: var(--_alt-radius);
+    background-color: var(--_alt-bg);
+    color: var(--_alt-color);
+    font-family: var(--font-body);
+    animation: asapn-alert-in var(--transition-normal);
+    transition: opacity var(--transition-fast), transform var(--transition-fast),
+      background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .asapn-alert-dismissing {
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+
+  .asapn-alert-icon-only {
+    width: fit-content;
+    padding: var(--space-2-5);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-alert-sm {
+    --_alt-p: var(--space-2-5) var(--space-3);
+    --_alt-gap: var(--space-2);
+    --_alt-radius: var(--radius-md);
+    --_alt-title-size: var(--text-sm);
+    --_alt-desc-size: var(--text-2sm);
+  }
+
+  .asapn-alert-md {
+    --_alt-p: var(--space-3-5) var(--space-4);
+    --_alt-gap: var(--space-3);
+    --_alt-radius: var(--radius-lg);
+    --_alt-title-size: var(--text-md);
+    --_alt-desc-size: var(--text-sm);
+  }
+
+  .asapn-alert-lg {
+    --_alt-p: var(--space-4) var(--space-5);
+    --_alt-gap: var(--space-3-5);
+    --_alt-radius: var(--radius-xl);
+    --_alt-title-size: var(--text-base);
+    --_alt-desc-size: var(--text-md);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Soft (Default)
+     ------------------------------------------------------------------------ */
+  .asapn-alert-soft.asapn-alert-primary {
+    --_alt-bg: var(--color-primary-soft);
+    --_alt-accent: var(--color-primary);
+  }
+
+  .asapn-alert-soft.asapn-alert-primary.asapn-alert-bordered {
+    --_alt-border: var(--color-primary-border);
+  }
+
+  .asapn-alert-soft.asapn-alert-success {
+    --_alt-bg: var(--color-success-soft);
+    --_alt-accent: var(--color-success);
+  }
+
+  .asapn-alert-soft.asapn-alert-success.asapn-alert-bordered {
+    --_alt-border: var(--color-success);
+  }
+
+  .asapn-alert-soft.asapn-alert-warning {
+    --_alt-bg: var(--color-warning-soft);
+    --_alt-accent: var(--color-warning);
+  }
+
+  .asapn-alert-soft.asapn-alert-warning.asapn-alert-bordered {
+    --_alt-border: var(--color-warning);
+  }
+
+  .asapn-alert-soft.asapn-alert-danger {
+    --_alt-bg: var(--color-danger-soft);
+    --_alt-accent: var(--color-danger);
+  }
+
+  .asapn-alert-soft.asapn-alert-danger.asapn-alert-bordered {
+    --_alt-border: var(--color-danger);
+  }
+
+  .asapn-alert-soft.asapn-alert-info {
+    --_alt-bg: var(--color-info-soft);
+    --_alt-accent: var(--color-info);
+  }
+
+  .asapn-alert-soft.asapn-alert-info.asapn-alert-bordered {
+    --_alt-border: var(--color-info);
+  }
+
+  .asapn-alert-soft.asapn-alert-neutral {
+    --_alt-bg: var(--color-surface-soft);
+    --_alt-accent: var(--color-text-muted);
+  }
+
+  .asapn-alert-soft.asapn-alert-neutral.asapn-alert-bordered {
+    --_alt-border: var(--color-border-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Solid
+     ------------------------------------------------------------------------ */
+  .asapn-alert-solid {
+    --_alt-muted: currentColor;
+  }
+
+  .asapn-alert-solid.asapn-alert-primary {
+    --_alt-bg: var(--color-primary);
+    --_alt-color: var(--color-text-on-primary);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-primary);
+  }
+
+  .asapn-alert-solid.asapn-alert-success {
+    --_alt-bg: var(--color-success);
+    --_alt-color: var(--color-text-on-success);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-success);
+  }
+
+  .asapn-alert-solid.asapn-alert-warning {
+    --_alt-bg: var(--color-warning);
+    --_alt-color: var(--color-text-on-warning);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-warning);
+  }
+
+  .asapn-alert-solid.asapn-alert-danger {
+    --_alt-bg: var(--color-danger);
+    --_alt-color: var(--color-text-on-danger);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-danger);
+  }
+
+  .asapn-alert-solid.asapn-alert-info {
+    --_alt-bg: var(--color-info);
+    --_alt-color: var(--color-text-on-info);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-info);
+  }
+
+  .asapn-alert-solid.asapn-alert-neutral {
+    --_alt-bg: var(--color-text);
+    --_alt-color: var(--color-bg);
+    --_alt-accent: currentColor;
+    --_alt-border: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants — Outline
+     ------------------------------------------------------------------------ */
+  .asapn-alert-outline {
+    --_alt-bg: var(--color-surface);
+  }
+
+  .asapn-alert-outline.asapn-alert-primary {
+    --_alt-accent: var(--color-primary);
+    --_alt-border: var(--color-primary);
+  }
+
+  .asapn-alert-outline.asapn-alert-success {
+    --_alt-accent: var(--color-success);
+    --_alt-border: var(--color-success);
+  }
+
+  .asapn-alert-outline.asapn-alert-warning {
+    --_alt-accent: var(--color-warning);
+    --_alt-border: var(--color-warning);
+  }
+
+  .asapn-alert-outline.asapn-alert-danger {
+    --_alt-accent: var(--color-danger);
+    --_alt-border: var(--color-danger);
+  }
+
+  .asapn-alert-outline.asapn-alert-info {
+    --_alt-accent: var(--color-info);
+    --_alt-border: var(--color-info);
+  }
+
+  .asapn-alert-outline.asapn-alert-neutral {
+    --_alt-accent: var(--color-text-muted);
+    --_alt-border: var(--color-border-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     Layout & Sub-elements
+     ------------------------------------------------------------------------ */
+  .asapn-alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--_alt-accent);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .asapn-alert-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .asapn-alert-title {
+    margin: 0;
+    color: var(--_alt-color);
+    font-family: var(--font-display);
+    font-size: var(--_alt-title-size);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-alert-description {
+    margin: 0;
+    color: var(--_alt-muted);
+    font-size: var(--_alt-desc-size);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-alert-solid .asapn-alert-description {
+    opacity: 0.92;
+  }
+
+  .asapn-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .asapn-alert-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--_alt-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .asapn-alert-close:hover {
+    color: var(--_alt-color);
+  }
+
+  .asapn-alert-close:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-alert {
+      animation: none;
+      transition-duration: 0.01ms;
+    }
+  }
+}

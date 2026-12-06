@@ -1,0 +1,204 @@
+/* ==========================================================================
+   ASAPN UI Core — Avatar & AvatarGroup Component System
+   Standalone, token-driven avatar styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-avatar {
+    --_av-size: 38px;
+    --_av-font-size: var(--text-sm);
+    --_av-radius: var(--radius-full);
+    --_av-bg: var(--color-primary-soft);
+    --_av-color: var(--color-primary);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_av-size);
+    height: var(--_av-size);
+    flex-shrink: 0;
+    border-radius: var(--_av-radius);
+    background-color: var(--_av-bg);
+    color: var(--_av-color);
+    font-family: var(--font-display);
+    font-size: var(--_av-font-size);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-none);
+    user-select: none;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .asapn-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+  }
+
+  .asapn-avatar-initials {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .asapn-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .asapn-avatar-bordered {
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 3px var(--color-border);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-avatar-xs {
+    --_av-size: 24px;
+    --_av-font-size: var(--text-3xs);
+  }
+
+  .asapn-avatar-sm {
+    --_av-size: 30px;
+    --_av-font-size: var(--text-xs);
+  }
+
+  .asapn-avatar-md {
+    --_av-size: 38px;
+    --_av-font-size: var(--text-sm);
+  }
+
+  .asapn-avatar-lg {
+    --_av-size: 46px;
+    --_av-font-size: var(--text-base);
+  }
+
+  .asapn-avatar-xl {
+    --_av-size: 56px;
+    --_av-font-size: var(--text-xl);
+  }
+
+  .asapn-avatar-2xl {
+    --_av-size: 72px;
+    --_av-font-size: var(--text-2xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     Shapes
+     ------------------------------------------------------------------------ */
+  .asapn-avatar-circle {
+    --_av-radius: var(--radius-full);
+  }
+
+  .asapn-avatar-rounded {
+    --_av-radius: var(--radius-xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     Background Variants
+     ------------------------------------------------------------------------ */
+  .asapn-avatar-neutral {
+    --_av-bg: var(--color-surface-soft);
+    --_av-color: var(--color-text);
+  }
+
+  .asapn-avatar-primary {
+    --_av-bg: var(--color-primary-soft);
+    --_av-color: var(--color-primary);
+  }
+
+  .asapn-avatar-success {
+    --_av-bg: var(--color-success-soft);
+    --_av-color: var(--color-success);
+  }
+
+  .asapn-avatar-warning {
+    --_av-bg: var(--color-warning-soft);
+    --_av-color: var(--color-warning);
+  }
+
+  .asapn-avatar-danger {
+    --_av-bg: var(--color-danger-soft);
+    --_av-color: var(--color-danger);
+  }
+
+  .asapn-avatar-info {
+    --_av-bg: var(--color-info-soft);
+    --_av-color: var(--color-info);
+  }
+
+  /* ------------------------------------------------------------------------
+     Status Indicators
+     ------------------------------------------------------------------------ */
+  .asapn-avatar-status {
+    position: absolute;
+    width: max(8px, calc(var(--_av-size) * 0.26));
+    height: max(8px, calc(var(--_av-size) * 0.26));
+    border-radius: var(--radius-full);
+    border: var(--border-width-medium) solid var(--color-bg);
+    background-color: var(--color-text-subtle);
+  }
+
+  .asapn-avatar-status-bottom-right {
+    right: -1px;
+    bottom: -1px;
+  }
+
+  .asapn-avatar-status-bottom-left {
+    left: -1px;
+    bottom: -1px;
+  }
+
+  .asapn-avatar-status-top-right {
+    right: -1px;
+    top: -1px;
+  }
+
+  .asapn-avatar-status-top-left {
+    left: -1px;
+    top: -1px;
+  }
+
+  .asapn-avatar-status-online {
+    background-color: var(--color-success-dot);
+  }
+
+  .asapn-avatar-status-offline {
+    background-color: var(--color-text-subtle);
+  }
+
+  .asapn-avatar-status-busy {
+    background-color: var(--color-danger);
+  }
+
+  .asapn-avatar-status-away {
+    background-color: var(--color-warning);
+  }
+
+  /* ------------------------------------------------------------------------
+     Avatar Group
+     ------------------------------------------------------------------------ */
+  .asapn-avatar-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-left: var(--space-2);
+  }
+
+  .asapn-avatar-group > .asapn-avatar {
+    margin-left: calc(var(--space-2) * -1);
+  }
+
+  .asapn-avatar-group > .asapn-avatar:hover {
+    z-index: var(--z-elevated);
+    transform: translateY(-2px);
+  }
+
+  .asapn-avatar-overflow {
+    --_av-bg: var(--color-surface-soft);
+    --_av-color: var(--color-text-muted);
+    font-size: calc(var(--_av-font-size) * 0.9);
+  }
+}

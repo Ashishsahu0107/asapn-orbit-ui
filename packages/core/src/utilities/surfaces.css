@@ -1,0 +1,82 @@
+/* ==========================================================================
+   ASAPN UI Utilities — Borders, Radii, Shadows & Interactive States
+   ========================================================================== */
+
+@layer asapn.utilities {
+  /* Borders */
+  .asapn-border-0 { border: 0; }
+  .asapn-border { border: var(--border-default); }
+  .asapn-border-t { border-top: var(--border-default); }
+  .asapn-border-r { border-right: var(--border-default); }
+  .asapn-border-b { border-bottom: var(--border-default); }
+  .asapn-border-l { border-left: var(--border-default); }
+  .asapn-border-strong { border: var(--border-strong); }
+  .asapn-border-primary { border: var(--border-primary); }
+
+  /* Radii */
+  .asapn-rounded-none { border-radius: 0; }
+  .asapn-rounded-xs { border-radius: var(--radius-xs); }
+  .asapn-rounded-sm { border-radius: var(--radius-sm); }
+  .asapn-rounded-md { border-radius: var(--radius-md); }
+  .asapn-rounded-lg { border-radius: var(--radius-lg); }
+  .asapn-rounded-xl { border-radius: var(--radius-xl); }
+  .asapn-rounded-2xl { border-radius: var(--radius-2xl); }
+  .asapn-rounded-3xl { border-radius: var(--radius-3xl); }
+  .asapn-rounded-full { border-radius: var(--radius-full); }
+
+  /* Shadows */
+  .asapn-shadow-none { box-shadow: none; }
+  .asapn-shadow-xs { box-shadow: var(--shadow-xs); }
+  .asapn-shadow-sm { box-shadow: var(--shadow-sm); }
+  .asapn-shadow-md { box-shadow: var(--shadow-md); }
+  .asapn-shadow-lg { box-shadow: var(--shadow-lg); }
+  .asapn-shadow-xl { box-shadow: var(--shadow-xl); }
+  .asapn-shadow-primary-sm { box-shadow: var(--shadow-primary-sm); }
+  .asapn-shadow-primary-md { box-shadow: var(--shadow-primary-md); }
+
+  /* Transitions & Cursor */
+  .asapn-transition { transition: var(--transition-normal); }
+  .asapn-transition-fast { transition: var(--transition-fast); }
+  .asapn-transition-theme { transition: var(--transition-theme); }
+  .asapn-cursor-pointer { cursor: pointer; }
+
+  /* Interactive States — Hover */
+  .asapn-hover\:bg-soft:hover { background-color: var(--color-surface-soft); }
+  .asapn-hover\:bg-primary-strong:hover { background-color: var(--color-primary-strong); }
+  .asapn-hover\:text-primary:hover { color: var(--color-primary); }
+  .asapn-hover\:border-strong:hover { border-color: var(--color-border-strong); }
+  .asapn-hover\:shadow-md:hover { box-shadow: var(--shadow-md); }
+  .asapn-hover\:lift:hover { transform: translateY(-2px); }
+
+  /* Interactive States — Focus */
+  .asapn-focus\:border-focus:focus-visible { border-color: var(--color-border-focus); }
+  .asapn-focus\:ring:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Interactive States — Disabled */
+  .asapn-disabled\:opacity-50:disabled,
+  .asapn-disabled\:opacity-50[aria-disabled="true"] {
+    opacity: 0.5;
+  }
+
+  .asapn-disabled\:pointer-none:disabled,
+  .asapn-disabled\:pointer-none[aria-disabled="true"] {
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  /* Accessibility */
+  .asapn-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   ASAPN UI Core — Checkbox & CheckboxGroup Component System
+   Reuses .asapn-label-required and .asapn-helper from input.css.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-checkbox-field {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: 100%;
+  }
+
+  .asapn-checkbox-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--space-2-5);
+    cursor: pointer;
+    user-select: none;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-checkbox-label.asapn-checkbox-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .asapn-checkbox-control {
+    --_cb-size: 18px;
+    --_cb-radius: var(--radius-xs);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_cb-size);
+    height: var(--_cb-size);
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .asapn-checkbox {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .asapn-checkbox-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--_cb-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text-on-primary);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast),
+      box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .asapn-checkbox-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+
+  /* Hover & Active */
+  .asapn-checkbox-label:hover:not(.asapn-checkbox-disabled) .asapn-checkbox-box {
+    border-color: var(--color-primary);
+  }
+
+  .asapn-checkbox-label:active:not(.asapn-checkbox-disabled) .asapn-checkbox-box {
+    transform: scale(0.95);
+  }
+
+  /* Keyboard Focus Ring */
+  .asapn-checkbox:focus-visible + .asapn-checkbox-box {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-tint);
+  }
+
+  /* Checked & Indeterminate */
+  .asapn-checkbox:checked + .asapn-checkbox-box,
+  .asapn-checkbox:indeterminate + .asapn-checkbox-box,
+  .asapn-checkbox[data-indeterminate="true"] + .asapn-checkbox-box {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+
+  .asapn-checkbox:checked + .asapn-checkbox-box .asapn-checkbox-indicator,
+  .asapn-checkbox:indeterminate + .asapn-checkbox-box .asapn-checkbox-indicator,
+  .asapn-checkbox[data-indeterminate="true"] + .asapn-checkbox-box .asapn-checkbox-indicator {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Error State */
+  .asapn-checkbox-error .asapn-checkbox-box {
+    border-color: var(--color-danger);
+  }
+
+  .asapn-checkbox-error .asapn-checkbox:focus-visible + .asapn-checkbox-box {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px var(--color-danger-soft);
+  }
+
+  .asapn-checkbox-error .asapn-checkbox:checked + .asapn-checkbox-box,
+  .asapn-checkbox-error .asapn-checkbox:indeterminate + .asapn-checkbox-box,
+  .asapn-checkbox-error .asapn-checkbox[data-indeterminate="true"] + .asapn-checkbox-box {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+  }
+
+  /* Sizes */
+  .asapn-checkbox-xs {
+    --_cb-size: 14px;
+    --_cb-radius: var(--radius-xs);
+  }
+
+  .asapn-checkbox-sm {
+    --_cb-size: 16px;
+    --_cb-radius: var(--radius-xs);
+  }
+
+  .asapn-checkbox-md {
+    --_cb-size: 18px;
+    --_cb-radius: 5px;
+  }
+
+  .asapn-checkbox-lg {
+    --_cb-size: 20px;
+    --_cb-radius: var(--radius-sm);
+  }
+
+  .asapn-checkbox-xl {
+    --_cb-size: 24px;
+    --_cb-radius: var(--radius-sm);
+  }
+
+  .asapn-checkbox-text {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text);
+  }
+
+  .asapn-checkbox-helper-offset {
+    padding-left: calc(18px + var(--space-2-5));
+  }
+
+  /* ------------------------------------------------------------------------
+     Checkbox Group
+     ------------------------------------------------------------------------ */
+  .asapn-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .asapn-checkbox-group-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+  }
+
+  .asapn-checkbox-group-horizontal .asapn-checkbox-group-items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+}

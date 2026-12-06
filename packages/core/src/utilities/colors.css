@@ -1,0 +1,26 @@
+/* ==========================================================================
+   ASAPN UI Utilities — Token-Backed Colors
+   ========================================================================== */
+
+@layer asapn.utilities {
+  /* Text Colors */
+  .asapn-text-default { color: var(--color-text); }
+  .asapn-text-muted { color: var(--color-text-muted); }
+  .asapn-text-subtle { color: var(--color-text-subtle); }
+  .asapn-text-primary { color: var(--color-primary); }
+  .asapn-text-on-primary { color: var(--color-text-on-primary); }
+  .asapn-text-success { color: var(--color-success); }
+  .asapn-text-warning { color: var(--color-warning); }
+  .asapn-text-info { color: var(--color-info); }
+  .asapn-text-danger { color: var(--color-danger); }
+
+  /* Background Colors */
+  .asapn-bg-transparent { background-color: transparent; }
+  .asapn-bg-default { background-color: var(--color-bg); }
+  .asapn-bg-surface { background-color: var(--color-surface); }
+  .asapn-bg-soft { background-color: var(--color-surface-soft); }
+  .asapn-bg-elevated { background-color: var(--color-surface-elevated); }
+  .asapn-bg-primary { background-color: var(--color-primary); }
+  .asapn-bg-primary-soft { background-color: var(--color-primary-soft); }
+  .asapn-bg-success-soft { background-color: var(--color-success-soft); }
+}

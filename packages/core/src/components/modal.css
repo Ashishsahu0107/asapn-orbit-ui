@@ -1,0 +1,217 @@
+/* ==========================================================================
+   ASAPN UI Core — Modal / Dialog Component System
+   Standalone, token-driven dialog styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes asapn-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .asapn-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background-color: var(--color-backdrop);
+    animation: asapn-backdrop-in var(--transition-fast);
+  }
+
+  .asapn-modal-backdrop-blur {
+    backdrop-filter: blur(4px);
+  }
+
+  .asapn-modal-backdrop-dim {
+    backdrop-filter: none;
+  }
+
+  .asapn-modal-backdrop-transparent {
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+
+  /* Placements */
+  .asapn-modal-backdrop-center {
+    align-items: center;
+  }
+
+  .asapn-modal-backdrop-top {
+    align-items: flex-start;
+    padding-top: var(--space-12);
+  }
+
+  .asapn-modal-backdrop-bottom {
+    align-items: flex-end;
+    padding-bottom: var(--space-8);
+  }
+
+  .asapn-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100dvh - var(--space-8));
+    overflow: hidden;
+    border: var(--border-default);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    box-shadow: var(--shadow-xl);
+    font-family: var(--font-body);
+    animation: asapn-modal-in var(--transition-fast);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .asapn-modal:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-modal-xs { max-width: 340px; }
+  .asapn-modal-sm { max-width: 400px; }
+  .asapn-modal-md { max-width: 520px; }
+  .asapn-modal-lg { max-width: 680px; }
+  .asapn-modal-xl { max-width: 860px; }
+
+  .asapn-modal-full {
+    max-width: calc(100vw - var(--space-8));
+    height: calc(100dvh - var(--space-8));
+  }
+
+  /* ------------------------------------------------------------------------
+     Subcomponents: Header, Body/Content, Footer & Close Button
+     ------------------------------------------------------------------------ */
+  .asapn-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6) var(--space-4);
+    border-bottom: var(--border-default);
+  }
+
+  .asapn-modal-header-main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .asapn-modal-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .asapn-modal-title {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-modal-description {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color var(--transition-fast), border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .asapn-modal-close:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-modal-close:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .asapn-modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+  }
+
+  .asapn-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2-5);
+    padding: var(--space-4) var(--space-6);
+    border-top: var(--border-default);
+    background-color: var(--color-surface-soft);
+  }
+
+  @media (max-width: 640px) {
+    .asapn-modal-backdrop {
+      padding: var(--space-3);
+    }
+
+    .asapn-modal-header,
+    .asapn-modal-body,
+    .asapn-modal-footer {
+      padding-inline: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-modal,
+    .asapn-modal-backdrop {
+      animation: none;
+      transition-duration: 0.01ms;
+    }
+  }
+}

@@ -1,0 +1,218 @@
+/* ==========================================================================
+   ASAPN UI Core — Input Component System
+   Standalone, token-driven input styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .asapn-field-full {
+    width: 100%;
+  }
+
+  .asapn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-label-required {
+    color: var(--color-danger);
+  }
+
+  .asapn-input-wrap {
+    --_input-height: 40px;
+    --_input-px: var(--space-3);
+    --_input-font-size: var(--text-md);
+    --_input-radius: var(--radius-lg);
+    --_input-border: var(--color-border);
+    --_input-border-hover: var(--color-border-strong);
+    --_input-border-focus: var(--color-border-focus);
+    --_input-ring: var(--color-primary-tint);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--_input-height);
+    padding: var(--space-0) var(--_input-px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: var(--border-width-thin) solid var(--_input-border);
+    border-radius: var(--_input-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .asapn-input-wrap:hover:not(.asapn-input-disabled) {
+    border-color: var(--_input-border-hover);
+  }
+
+  .asapn-input-wrap:focus-within:not(.asapn-input-disabled) {
+    border-color: var(--_input-border-focus);
+    box-shadow: 0 0 0 3px var(--_input-ring);
+  }
+
+  .asapn-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--_input-font-size);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-input::placeholder {
+    color: var(--color-text-subtle);
+  }
+
+  .asapn-input:focus-visible {
+    outline: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-input-xs {
+    --_input-height: 28px;
+    --_input-px: var(--space-2-5);
+    --_input-font-size: var(--text-2sm);
+    --_input-radius: var(--radius-sm);
+  }
+
+  .asapn-input-sm {
+    --_input-height: 34px;
+    --_input-px: var(--space-3);
+    --_input-font-size: var(--text-sm);
+    --_input-radius: var(--radius-md);
+  }
+
+  .asapn-input-md {
+    --_input-height: 40px;
+    --_input-px: var(--space-3-5);
+    --_input-font-size: var(--text-md);
+    --_input-radius: var(--radius-lg);
+  }
+
+  .asapn-input-lg {
+    --_input-height: 46px;
+    --_input-px: var(--space-4);
+    --_input-font-size: var(--text-base);
+    --_input-radius: var(--radius-lg);
+  }
+
+  .asapn-input-xl {
+    --_input-height: 52px;
+    --_input-px: var(--space-4-5);
+    --_input-font-size: var(--text-lg);
+    --_input-radius: var(--radius-xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     Validation & Interaction States
+     ------------------------------------------------------------------------ */
+  .asapn-input-error {
+    --_input-border: var(--color-danger);
+    --_input-border-hover: var(--color-danger);
+    --_input-border-focus: var(--color-danger);
+    --_input-ring: var(--color-danger-soft);
+  }
+
+  .asapn-input-success {
+    --_input-border: var(--color-success);
+    --_input-border-hover: var(--color-success);
+    --_input-border-focus: var(--color-success);
+    --_input-ring: var(--color-success-soft);
+  }
+
+  .asapn-input-warning {
+    --_input-border: var(--color-warning);
+    --_input-border-hover: var(--color-warning);
+    --_input-border-focus: var(--color-warning);
+    --_input-ring: var(--color-warning-soft);
+  }
+
+  .asapn-input-disabled,
+  .asapn-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .asapn-input-disabled {
+    background-color: var(--color-surface-soft);
+  }
+
+  /* ------------------------------------------------------------------------
+     Icons, Password Toggle & Helper Text
+     ------------------------------------------------------------------------ */
+  .asapn-input-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .asapn-input-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .asapn-input-toggle:hover:not(:disabled) {
+    color: var(--color-text);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-input-toggle:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .asapn-helper {
+    margin: var(--space-0);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-2sm);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-helper-error {
+    color: var(--color-danger);
+  }
+
+  .asapn-helper-success {
+    color: var(--color-success);
+  }
+
+  .asapn-helper-warning {
+    color: var(--color-warning);
+  }
+}

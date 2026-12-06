@@ -1,0 +1,228 @@
+/* ==========================================================================
+   ASAPN UI Core — Button Component System
+   Standalone, token-driven button styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .asapn-btn {
+    --_btn-bg: var(--color-surface);
+    --_btn-bg-hover: var(--color-surface-soft);
+    --_btn-color: var(--color-text);
+    --_btn-border: var(--color-border);
+    --_btn-border-hover: var(--color-border-strong);
+    --_btn-shadow: none;
+    --_btn-height: 40px;
+    --_btn-px: var(--space-4);
+    --_btn-font-size: var(--text-md);
+    --_btn-radius: var(--radius-lg);
+    --_btn-gap: var(--space-2);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_btn-gap);
+    min-height: var(--_btn-height);
+    padding: var(--space-0) var(--_btn-px);
+    max-width: 100%;
+    border: var(--border-width-thin) solid var(--_btn-border);
+    border-radius: var(--_btn-radius);
+    background-color: var(--_btn-bg);
+    color: var(--_btn-color);
+    box-shadow: var(--_btn-shadow);
+    font-family: var(--font-body);
+    font-size: var(--_btn-font-size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-none);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      border-color var(--transition-fast), box-shadow var(--transition-fast),
+      transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .asapn-btn:hover:not(:disabled, [aria-disabled="true"], .asapn-btn-loading) {
+    background-color: var(--_btn-bg-hover);
+    border-color: var(--_btn-border-hover);
+  }
+
+  .asapn-btn:active:not(:disabled, [aria-disabled="true"], .asapn-btn-loading) {
+    transform: translateY(1px);
+  }
+
+  .asapn-btn:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-btn-primary {
+    --_btn-bg: var(--color-primary);
+    --_btn-bg-hover: var(--color-primary-strong);
+    --_btn-color: var(--color-text-on-primary);
+    --_btn-border: var(--color-primary);
+    --_btn-border-hover: var(--color-primary-strong);
+    --_btn-shadow: var(--shadow-primary-sm);
+  }
+
+  .asapn-btn-secondary {
+    --_btn-bg: var(--color-surface-soft);
+    --_btn-bg-hover: var(--color-border);
+    --_btn-color: var(--color-text);
+    --_btn-border: var(--color-border);
+    --_btn-border-hover: var(--color-border-strong);
+  }
+
+  .asapn-btn-outline {
+    --_btn-bg: transparent;
+    --_btn-bg-hover: var(--color-surface-soft);
+    --_btn-color: var(--color-text);
+    --_btn-border: var(--color-border-strong);
+    --_btn-border-hover: var(--color-primary);
+  }
+
+  .asapn-btn-ghost {
+    --_btn-bg: transparent;
+    --_btn-bg-hover: var(--color-surface-soft);
+    --_btn-color: var(--color-text-muted);
+    --_btn-border: transparent;
+    --_btn-border-hover: transparent;
+  }
+
+  .asapn-btn-ghost:hover:not(:disabled, [aria-disabled="true"], .asapn-btn-loading) {
+    color: var(--color-text);
+  }
+
+  .asapn-btn-link {
+    --_btn-bg: transparent;
+    --_btn-bg-hover: transparent;
+    --_btn-color: var(--color-primary);
+    --_btn-border: transparent;
+    --_btn-border-hover: transparent;
+    --_btn-px: var(--space-1);
+    min-height: auto;
+    padding-block: var(--space-1);
+  }
+
+  .asapn-btn-link:hover:not(:disabled, [aria-disabled="true"], .asapn-btn-loading) {
+    color: var(--color-primary-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .asapn-btn-danger {
+    --_btn-bg: var(--color-danger);
+    --_btn-bg-hover: var(--color-danger-strong);
+    --_btn-color: var(--color-text-on-danger);
+    --_btn-border: var(--color-danger);
+    --_btn-border-hover: var(--color-danger-strong);
+  }
+
+  .asapn-btn-success {
+    --_btn-bg: var(--color-success);
+    --_btn-bg-hover: var(--color-success-strong);
+    --_btn-color: var(--color-text-on-success);
+    --_btn-border: var(--color-success);
+    --_btn-border-hover: var(--color-success-strong);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-btn-xs {
+    --_btn-height: 28px;
+    --_btn-px: var(--space-2-5);
+    --_btn-font-size: var(--text-2sm);
+    --_btn-radius: var(--radius-sm);
+    --_btn-gap: var(--space-1);
+  }
+
+  .asapn-btn-sm {
+    --_btn-height: 34px;
+    --_btn-px: var(--space-3);
+    --_btn-font-size: var(--text-sm);
+    --_btn-radius: var(--radius-md);
+    --_btn-gap: var(--space-1-5);
+  }
+
+  .asapn-btn-md {
+    --_btn-height: 40px;
+    --_btn-px: var(--space-4);
+    --_btn-font-size: var(--text-md);
+    --_btn-radius: var(--radius-lg);
+    --_btn-gap: var(--space-2);
+  }
+
+  .asapn-btn-lg {
+    --_btn-height: 46px;
+    --_btn-px: var(--space-5);
+    --_btn-font-size: var(--text-base);
+    --_btn-radius: var(--radius-lg);
+    --_btn-gap: var(--space-2);
+  }
+
+  .asapn-btn-xl {
+    --_btn-height: 52px;
+    --_btn-px: var(--space-6);
+    --_btn-font-size: var(--text-lg);
+    --_btn-radius: var(--radius-xl);
+    --_btn-gap: var(--space-2-5);
+  }
+
+  /* ------------------------------------------------------------------------
+     Modifiers & States
+     ------------------------------------------------------------------------ */
+  .asapn-btn-full {
+    width: 100%;
+  }
+
+  .asapn-btn:disabled,
+  .asapn-btn[aria-disabled="true"],
+  .asapn-btn-disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .asapn-btn-loading {
+    cursor: wait;
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Icons & Spinner
+     ------------------------------------------------------------------------ */
+  .asapn-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .asapn-btn-spinner {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    border: var(--border-width-medium) solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-full);
+    animation: asapn-btn-spin 0.65s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-btn-spinner {
+      animation-duration: 1.5s;
+    }
+  }
+}

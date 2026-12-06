@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ASAPN UI Utilities — Display, Flexbox, Alignment & Sizing
+   ========================================================================== */
+
+@layer asapn.utilities {
+  /* Display */
+  .asapn-block { display: block; }
+  .asapn-inline-block { display: inline-block; }
+  .asapn-inline { display: inline; }
+  .asapn-flex { display: flex; }
+  .asapn-inline-flex { display: inline-flex; }
+  .asapn-grid { display: grid; }
+  .asapn-inline-grid { display: inline-grid; }
+  .asapn-hidden { display: none; }
+
+  /* Flexbox Direction, Wrap & Sizing */
+  .asapn-flex-row { flex-direction: row; }
+  .asapn-flex-col { flex-direction: column; }
+  .asapn-flex-wrap { flex-wrap: wrap; }
+  .asapn-flex-nowrap { flex-wrap: nowrap; }
+  .asapn-flex-1 { flex: 1 1 0%; }
+  .asapn-flex-auto { flex: 1 1 auto; }
+  .asapn-flex-none { flex: none; }
+  .asapn-grow { flex-grow: 1; }
+  .asapn-shrink-0 { flex-shrink: 0; }
+
+  /* Alignment */
+  .asapn-items-start { align-items: flex-start; }
+  .asapn-items-center { align-items: center; }
+  .asapn-items-end { align-items: flex-end; }
+  .asapn-items-stretch { align-items: stretch; }
+  .asapn-items-baseline { align-items: baseline; }
+
+  .asapn-justify-start { justify-content: flex-start; }
+  .asapn-justify-center { justify-content: center; }
+  .asapn-justify-end { justify-content: flex-end; }
+  .asapn-justify-between { justify-content: space-between; }
+  .asapn-justify-around { justify-content: space-around; }
+  .asapn-justify-evenly { justify-content: space-evenly; }
+
+  .asapn-self-start { align-self: flex-start; }
+  .asapn-self-center { align-self: center; }
+  .asapn-self-end { align-self: flex-end; }
+  .asapn-place-center { place-items: center; }
+
+  /* Composition Helpers */
+  .asapn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .asapn-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  /* Width, Height & Sizing */
+  .asapn-w-auto { width: auto; }
+  .asapn-w-fit { width: fit-content; }
+  .asapn-w-full { width: 100%; }
+  .asapn-w-screen { width: 100vw; }
+  .asapn-min-w-0 { min-width: 0; }
+  .asapn-max-w-full { max-width: 100%; }
+  .asapn-max-w-container { max-width: var(--container-max); }
+  .asapn-max-w-prose { max-width: var(--docs-content-max); }
+
+  .asapn-h-auto { height: auto; }
+  .asapn-h-full { height: 100%; }
+  .asapn-h-screen { height: 100vh; }
+  .asapn-min-h-0 { min-height: 0; }
+  .asapn-min-h-screen { min-height: 100dvh; }
+  .asapn-size-full { width: 100%; height: 100%; }
+}

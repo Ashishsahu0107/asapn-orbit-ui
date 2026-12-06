@@ -1,0 +1,328 @@
+/* ==========================================================================
+   ASAPN UI Core — Progress Component System
+   Standalone, token-driven linear, segmented, and circular progress styles.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-progress {
+    --_pgs-height: 8px;
+    --_pgs-radius: var(--radius-sm);
+    --_pgs-font-size: var(--text-sm);
+    --_pgs-fill: var(--color-primary);
+    --_pgs-fill-strong: var(--color-primary-strong);
+    --_pgs-track: var(--color-surface-soft);
+    --_pgs-circle-size: 56px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--_pgs-font-size);
+    color: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-progress-sm {
+    --_pgs-height: 5px;
+    --_pgs-font-size: var(--text-xs);
+    --_pgs-circle-size: 40px;
+  }
+
+  .asapn-progress-md {
+    --_pgs-height: 8px;
+    --_pgs-font-size: var(--text-sm);
+    --_pgs-circle-size: 56px;
+  }
+
+  .asapn-progress-lg {
+    --_pgs-height: 12px;
+    --_pgs-font-size: var(--text-base);
+    --_pgs-circle-size: 76px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Semantic Colors
+     ------------------------------------------------------------------------ */
+  .asapn-progress-primary {
+    --_pgs-fill: var(--color-primary);
+    --_pgs-fill-strong: var(--color-primary-strong);
+  }
+
+  .asapn-progress-success {
+    --_pgs-fill: var(--color-success);
+    --_pgs-fill-strong: var(--color-success-strong);
+  }
+
+  .asapn-progress-warning {
+    --_pgs-fill: var(--color-warning);
+    --_pgs-fill-strong: var(--color-warning);
+  }
+
+  .asapn-progress-danger {
+    --_pgs-fill: var(--color-danger);
+    --_pgs-fill-strong: var(--color-danger-strong);
+  }
+
+  .asapn-progress-neutral {
+    --_pgs-fill: var(--color-text-muted);
+    --_pgs-fill-strong: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-progress-rounded {
+    --_pgs-radius: var(--radius-pill);
+  }
+
+  /* ------------------------------------------------------------------------
+     Header, Labels & Bounds
+     ------------------------------------------------------------------------ */
+  .asapn-progress-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .asapn-progress-label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+  }
+
+  .asapn-progress-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+  }
+
+  .asapn-progress-description {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .asapn-progress-bounds {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-subtle);
+  }
+
+  /* ------------------------------------------------------------------------
+     Linear Track & Indicator
+     ------------------------------------------------------------------------ */
+  .asapn-progress-track {
+    position: relative;
+    width: 100%;
+    height: var(--_pgs-height);
+    background-color: var(--_pgs-track);
+    border: 1px solid var(--color-border);
+    border-radius: var(--_pgs-radius);
+    overflow: hidden;
+  }
+
+  .asapn-progress-indicator {
+    height: 100%;
+    background-color: var(--_pgs-fill);
+    border-radius: inherit;
+    transition: width var(--transition-base), background-color var(--transition-fast);
+  }
+
+  .asapn-progress-gradient .asapn-progress-indicator {
+    background-image: linear-gradient(90deg, var(--_pgs-fill), var(--_pgs-fill-strong));
+  }
+
+  .asapn-progress-striped .asapn-progress-indicator,
+  .asapn-progress-animated .asapn-progress-indicator {
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.22) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.22) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 16px 16px;
+  }
+
+  .asapn-progress-animated .asapn-progress-indicator {
+    animation: asapn-progress-stripes 1s linear infinite;
+  }
+
+  .asapn-progress-indeterminate .asapn-progress-indicator {
+    position: absolute;
+    inset-block: 0;
+    width: 40%;
+    animation: asapn-progress-indeterminate 1.4s ease-in-out infinite;
+  }
+
+  /* ------------------------------------------------------------------------
+     Segmented Progress
+     ------------------------------------------------------------------------ */
+  .asapn-progress-segments {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-1);
+    width: 100%;
+    height: var(--_pgs-height);
+  }
+
+  .asapn-progress-segment {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    background-color: var(--_pgs-track);
+    border: 1px solid var(--color-border);
+    border-radius: var(--_pgs-radius);
+    overflow: hidden;
+  }
+
+  .asapn-progress-segment-fill {
+    height: 100%;
+    background-color: var(--_pgs-fill);
+    transition: width var(--transition-base);
+  }
+
+  .asapn-progress-segment-fill-primary {
+    background-color: var(--color-primary);
+  }
+
+  .asapn-progress-segment-fill-success {
+    background-color: var(--color-success);
+  }
+
+  .asapn-progress-segment-fill-warning {
+    background-color: var(--color-warning);
+  }
+
+  .asapn-progress-segment-fill-danger {
+    background-color: var(--color-danger);
+  }
+
+  .asapn-progress-segment-fill-neutral {
+    background-color: var(--color-text-muted);
+  }
+
+  .asapn-progress-segment-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .asapn-progress-segment-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  /* ------------------------------------------------------------------------
+     Circular Progress
+     ------------------------------------------------------------------------ */
+  .asapn-progress-circular {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1-5);
+    width: auto;
+  }
+
+  .asapn-progress-circular-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_pgs-circle-size);
+    height: var(--_pgs-circle-size);
+  }
+
+  .asapn-progress-circular-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .asapn-progress-circular-track {
+    fill: none;
+    stroke: var(--_pgs-track);
+  }
+
+  .asapn-progress-circular-indicator {
+    fill: none;
+    stroke: var(--_pgs-fill);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--transition-base), stroke var(--transition-fast);
+  }
+
+  .asapn-progress-circular-indeterminate .asapn-progress-circular-svg {
+    animation: asapn-progress-spin 1.2s linear infinite;
+  }
+
+  .asapn-progress-circular-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--_pgs-font-size);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Keyframes & Reduced Motion
+     ------------------------------------------------------------------------ */
+  @keyframes asapn-progress-stripes {
+    0% {
+      background-position: 16px 0;
+    }
+    100% {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes asapn-progress-indeterminate {
+    0% {
+      left: -40%;
+    }
+    50% {
+      left: 35%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  @keyframes asapn-progress-spin {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-progress-indicator,
+    .asapn-progress-segment-fill,
+    .asapn-progress-circular-indicator {
+      transition: none;
+    }
+
+    .asapn-progress-animated .asapn-progress-indicator,
+    .asapn-progress-indeterminate .asapn-progress-indicator,
+    .asapn-progress-circular-indeterminate .asapn-progress-circular-svg {
+      animation: none;
+    }
+  }
+}

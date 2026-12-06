@@ -1,0 +1,166 @@
+/* ==========================================================================
+   ASAPN UI Core — Responsive Layer
+   Mobile-first responsive variants (sm, md, lg, xl, 2xl) and adaptive grids.
+   ========================================================================== */
+
+@layer asapn.responsive {
+  /* Adaptive Grid Helpers */
+  .asapn-cols-1,
+  .asapn-cols-2,
+  .asapn-cols-3,
+  .asapn-cols-4 {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .asapn-cols-1 { grid-template-columns: minmax(0, 1fr); }
+  .asapn-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asapn-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .asapn-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .asapn-show-mobile {
+    display: none;
+  }
+
+  @media (max-width: 980px) {
+    .asapn-cols-3,
+    .asapn-cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .asapn-container,
+    .asapn-container-sm {
+      width: min(100% - var(--space-8), 640px);
+    }
+
+    .asapn-cols-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .asapn-hide-mobile {
+      display: none;
+    }
+
+    .asapn-show-mobile {
+      display: initial;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .asapn-container,
+    .asapn-container-sm {
+      width: calc(100% - var(--space-6));
+    }
+
+    .asapn-cols-3,
+    .asapn-cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     SM (>= 640px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 640px) {
+    .asapn-sm\:block { display: block; }
+    .asapn-sm\:inline-flex { display: inline-flex; }
+    .asapn-sm\:flex { display: flex; }
+    .asapn-sm\:grid { display: grid; }
+    .asapn-sm\:hidden { display: none; }
+    .asapn-sm\:flex-row { flex-direction: row; }
+    .asapn-sm\:flex-col { flex-direction: column; }
+    .asapn-sm\:items-center { align-items: center; }
+    .asapn-sm\:justify-between { justify-content: space-between; }
+    .asapn-sm\:cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .asapn-sm\:w-auto { width: auto; }
+    .asapn-sm\:w-full { width: 100%; }
+    .asapn-sm\:p-4 { padding: var(--space-4); }
+    .asapn-sm\:p-6 { padding: var(--space-6); }
+    .asapn-sm\:px-6 { padding-inline: var(--space-6); }
+    .asapn-sm\:gap-4 { gap: var(--space-4); }
+    .asapn-sm\:gap-6 { gap: var(--space-6); }
+    .asapn-sm\:text-left { text-align: left; }
+    .asapn-sm\:text-center { text-align: center; }
+  }
+
+  /* ------------------------------------------------------------------------
+     MD (>= 768px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 768px) {
+    .asapn-md\:block { display: block; }
+    .asapn-md\:inline-flex { display: inline-flex; }
+    .asapn-md\:flex { display: flex; }
+    .asapn-md\:grid { display: grid; }
+    .asapn-md\:hidden { display: none; }
+    .asapn-md\:flex-row { flex-direction: row; }
+    .asapn-md\:flex-col { flex-direction: column; }
+    .asapn-md\:items-center { align-items: center; }
+    .asapn-md\:justify-between { justify-content: space-between; }
+    .asapn-md\:cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .asapn-md\:cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .asapn-md\:w-auto { width: auto; }
+    .asapn-md\:w-full { width: 100%; }
+    .asapn-md\:p-6 { padding: var(--space-6); }
+    .asapn-md\:p-8 { padding: var(--space-8); }
+    .asapn-md\:px-8 { padding-inline: var(--space-8); }
+    .asapn-md\:gap-6 { gap: var(--space-6); }
+    .asapn-md\:gap-8 { gap: var(--space-8); }
+    .asapn-md\:text-left { text-align: left; }
+    .asapn-md\:text-center { text-align: center; }
+  }
+
+  /* ------------------------------------------------------------------------
+     LG (>= 1024px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 1024px) {
+    .asapn-lg\:block { display: block; }
+    .asapn-lg\:inline-flex { display: inline-flex; }
+    .asapn-lg\:flex { display: flex; }
+    .asapn-lg\:grid { display: grid; }
+    .asapn-lg\:hidden { display: none; }
+    .asapn-lg\:flex-row { flex-direction: row; }
+    .asapn-lg\:flex-col { flex-direction: column; }
+    .asapn-lg\:items-center { align-items: center; }
+    .asapn-lg\:justify-between { justify-content: space-between; }
+    .asapn-lg\:cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .asapn-lg\:cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .asapn-lg\:cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .asapn-lg\:w-auto { width: auto; }
+    .asapn-lg\:p-8 { padding: var(--space-8); }
+    .asapn-lg\:p-10 { padding: var(--space-10); }
+    .asapn-lg\:gap-8 { gap: var(--space-8); }
+    .asapn-lg\:gap-10 { gap: var(--space-10); }
+    .asapn-lg\:text-left { text-align: left; }
+    .asapn-lg\:text-center { text-align: center; }
+  }
+
+  /* ------------------------------------------------------------------------
+     XL (>= 1280px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 1280px) {
+    .asapn-xl\:block { display: block; }
+    .asapn-xl\:flex { display: flex; }
+    .asapn-xl\:grid { display: grid; }
+    .asapn-xl\:hidden { display: none; }
+    .asapn-xl\:cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .asapn-xl\:cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .asapn-xl\:p-10 { padding: var(--space-10); }
+    .asapn-xl\:p-12 { padding: var(--space-12); }
+    .asapn-xl\:gap-10 { gap: var(--space-10); }
+  }
+
+  /* ------------------------------------------------------------------------
+     2XL (>= 1536px)
+     ------------------------------------------------------------------------ */
+  @media (min-width: 1536px) {
+    .asapn-2xl\:block { display: block; }
+    .asapn-2xl\:flex { display: flex; }
+    .asapn-2xl\:grid { display: grid; }
+    .asapn-2xl\:hidden { display: none; }
+    .asapn-2xl\:cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .asapn-2xl\:p-12 { padding: var(--space-12); }
+    .asapn-2xl\:gap-10 { gap: var(--space-10); }
+  }
+}

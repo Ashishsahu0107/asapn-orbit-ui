@@ -1,0 +1,188 @@
+/* ==========================================================================
+   ASAPN UI Core — Switch / Toggle Component System
+   Reuses .asapn-label-required and .asapn-helper from input.css.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-switch-field {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: 100%;
+  }
+
+  .asapn-switch-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    cursor: pointer;
+    user-select: none;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+  }
+
+  .asapn-switch-label-left {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .asapn-switch-label.asapn-switch-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .asapn-switch-control {
+    --_sw-width: 38px;
+    --_sw-height: 22px;
+    --_sw-thumb: 16px;
+    --_sw-offset: 2px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: var(--_sw-width);
+    height: var(--_sw-height);
+    flex-shrink: 0;
+  }
+
+  .asapn-switch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .asapn-switch-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--_sw-offset);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-soft);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .asapn-switch-thumb {
+    width: var(--_sw-thumb);
+    height: var(--_sw-thumb);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+    transform: translateX(0);
+    transition: transform var(--transition-fast), background-color var(--transition-fast),
+      width var(--transition-fast);
+  }
+
+  /* Hover & Active */
+  .asapn-switch-label:hover:not(.asapn-switch-disabled) .asapn-switch-track {
+    border-color: var(--color-primary);
+  }
+
+  .asapn-switch-label:active:not(.asapn-switch-disabled) .asapn-switch-thumb {
+    transform: scale(0.94);
+  }
+
+  /* Keyboard Focus Ring */
+  .asapn-switch:focus-visible + .asapn-switch-track {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-tint);
+  }
+
+  /* Checked State */
+  .asapn-switch:checked + .asapn-switch-track {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+
+  .asapn-switch:checked + .asapn-switch-track .asapn-switch-thumb {
+    background-color: var(--color-text-on-primary);
+    transform: translateX(calc(var(--_sw-width) - var(--_sw-thumb) - (var(--_sw-offset) * 2) - 2px));
+  }
+
+  /* Error State */
+  .asapn-switch-error .asapn-switch-track {
+    border-color: var(--color-danger);
+  }
+
+  .asapn-switch-error .asapn-switch:focus-visible + .asapn-switch-track {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px var(--color-danger-soft);
+  }
+
+  .asapn-switch-error .asapn-switch:checked + .asapn-switch-track {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+  }
+
+  /* Sizes */
+  .asapn-switch-xs {
+    --_sw-width: 28px;
+    --_sw-height: 16px;
+    --_sw-thumb: 10px;
+    --_sw-offset: 2px;
+  }
+
+  .asapn-switch-sm {
+    --_sw-width: 32px;
+    --_sw-height: 18px;
+    --_sw-thumb: 12px;
+    --_sw-offset: 2px;
+  }
+
+  .asapn-switch-md {
+    --_sw-width: 38px;
+    --_sw-height: 22px;
+    --_sw-thumb: 16px;
+    --_sw-offset: 2px;
+  }
+
+  .asapn-switch-lg {
+    --_sw-width: 44px;
+    --_sw-height: 26px;
+    --_sw-thumb: 20px;
+    --_sw-offset: 2px;
+  }
+
+  .asapn-switch-xl {
+    --_sw-width: 52px;
+    --_sw-height: 30px;
+    --_sw-thumb: 24px;
+    --_sw-offset: 2px;
+  }
+
+  .asapn-switch-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .asapn-switch-text {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text);
+  }
+
+  .asapn-switch-description {
+    color: var(--color-text-muted);
+    font-size: var(--text-2sm);
+    line-height: var(--leading-normal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-switch-track,
+    .asapn-switch-thumb {
+      transition-duration: 0.01ms;
+    }
+  }
+}

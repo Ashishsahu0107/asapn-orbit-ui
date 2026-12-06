@@ -1,0 +1,219 @@
+/* ==========================================================================
+   ASAPN UI Core — Accordion Component System
+   Standalone, token-driven accordion styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-accordion {
+    --_acc-py: var(--space-3-5);
+    --_acc-px: var(--space-4);
+    --_acc-font-size: var(--text-md);
+    --_acc-desc-size: var(--text-2sm);
+    --_acc-radius: var(--radius-xl);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-family: var(--font-body);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-accordion-sm {
+    --_acc-py: var(--space-2-5);
+    --_acc-px: var(--space-3-5);
+    --_acc-font-size: var(--text-sm);
+    --_acc-desc-size: var(--text-xs);
+    --_acc-radius: var(--radius-lg);
+  }
+
+  .asapn-accordion-md {
+    --_acc-py: var(--space-3-5);
+    --_acc-px: var(--space-4);
+    --_acc-font-size: var(--text-md);
+    --_acc-desc-size: var(--text-2sm);
+    --_acc-radius: var(--radius-xl);
+  }
+
+  .asapn-accordion-lg {
+    --_acc-py: var(--space-4-5);
+    --_acc-px: var(--space-5);
+    --_acc-font-size: var(--text-base);
+    --_acc-desc-size: var(--text-sm);
+    --_acc-radius: var(--radius-2xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-accordion-default .asapn-accordion-item {
+    border-bottom: var(--border-default);
+  }
+
+  .asapn-accordion-bordered {
+    border: var(--border-default);
+    border-radius: var(--_acc-radius);
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .asapn-accordion-bordered .asapn-accordion-item + .asapn-accordion-item {
+    border-top: var(--border-default);
+  }
+
+  .asapn-accordion-separated {
+    gap: var(--space-3);
+  }
+
+  .asapn-accordion-separated .asapn-accordion-item {
+    border: var(--border-default);
+    border-radius: var(--_acc-radius);
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .asapn-accordion-filled {
+    gap: var(--space-2);
+  }
+
+  .asapn-accordion-filled .asapn-accordion-item {
+    border-radius: var(--_acc-radius);
+    background-color: var(--color-surface-soft);
+    overflow: hidden;
+  }
+
+  .asapn-accordion-minimal .asapn-accordion-trigger {
+    padding-inline: var(--space-1);
+  }
+
+  .asapn-accordion-minimal .asapn-accordion-panel-body {
+    padding-inline: var(--space-1);
+  }
+
+  /* ------------------------------------------------------------------------
+     Item, Heading & Trigger
+     ------------------------------------------------------------------------ */
+  .asapn-accordion-heading {
+    margin: 0;
+  }
+
+  .asapn-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--_acc-py) var(--_acc-px);
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--_acc-font-size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-snug);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .asapn-accordion-trigger:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--color-primary);
+  }
+
+  .asapn-accordion-trigger:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .asapn-accordion-trigger:disabled,
+  .asapn-accordion-trigger[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .asapn-accordion-trigger-main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .asapn-accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .asapn-accordion-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .asapn-accordion-description {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--_acc-desc-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-accordion-trailing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .asapn-accordion-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .asapn-accordion-trigger[aria-expanded="true"] .asapn-accordion-indicator {
+    transform: rotate(180deg);
+    color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------------------
+     Animated Panel (CSS Grid 0fr -> 1fr)
+     ------------------------------------------------------------------------ */
+  .asapn-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition-normal);
+  }
+
+  .asapn-accordion-panel[data-state="open"] {
+    grid-template-rows: 1fr;
+  }
+
+  .asapn-accordion-panel-inner {
+    overflow: hidden;
+  }
+
+  .asapn-accordion-panel-body {
+    padding: 0 var(--_acc-px) var(--_acc-py);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-accordion-panel,
+    .asapn-accordion-indicator {
+      transition-duration: 0.01ms;
+    }
+  }
+}

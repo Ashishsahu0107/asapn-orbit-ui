@@ -1,0 +1,231 @@
+/* ==========================================================================
+   ASAPN UI Core — Tooltip Component System
+   Standalone, token-driven tooltip styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-tooltip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .asapn-tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .asapn-tooltip-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .asapn-tooltip-trigger-btn:focus-visible {
+    outline: var(--border-width-medium) solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  .asapn-tooltip-content {
+    --_tt-offset: var(--asapn-tooltip-offset, 8px);
+    --_tt-py: var(--space-1-5);
+    --_tt-px: var(--space-2-5);
+    --_tt-font-size: var(--text-2sm);
+    --_tt-max-w: 240px;
+
+    position: absolute;
+    z-index: var(--z-overlay);
+    width: max-content;
+    max-width: min(var(--_tt-max-w), calc(100vw - var(--space-6)));
+    padding: var(--_tt-py) var(--_tt-px);
+    border: var(--border-width-thin) solid var(--color-tooltip-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-tooltip-bg);
+    color: var(--color-tooltip-text);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-body);
+    font-size: var(--_tt-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-normal);
+    animation: asapn-tooltip-in var(--transition-fast);
+  }
+
+  /* Invisible hover bridge to prevent flicker when moving pointer to tooltip */
+  .asapn-tooltip-content::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--_tt-offset) * -1);
+    z-index: -1;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-tooltip-sm {
+    --_tt-py: var(--space-1);
+    --_tt-px: var(--space-2);
+    --_tt-font-size: var(--text-xs);
+    --_tt-max-w: 190px;
+  }
+
+  .asapn-tooltip-md {
+    --_tt-py: var(--space-1-5);
+    --_tt-px: var(--space-2-5);
+    --_tt-font-size: var(--text-2sm);
+    --_tt-max-w: 240px;
+  }
+
+  .asapn-tooltip-lg {
+    --_tt-py: var(--space-2);
+    --_tt-px: var(--space-3);
+    --_tt-font-size: var(--text-sm);
+    --_tt-max-w: 320px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Placements (12 positions)
+     ------------------------------------------------------------------------ */
+  .asapn-tooltip-top {
+    bottom: calc(100% + var(--_tt-offset));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .asapn-tooltip-top-start {
+    bottom: calc(100% + var(--_tt-offset));
+    left: 0;
+  }
+
+  .asapn-tooltip-top-end {
+    bottom: calc(100% + var(--_tt-offset));
+    right: 0;
+  }
+
+  .asapn-tooltip-bottom {
+    top: calc(100% + var(--_tt-offset));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .asapn-tooltip-bottom-start {
+    top: calc(100% + var(--_tt-offset));
+    left: 0;
+  }
+
+  .asapn-tooltip-bottom-end {
+    top: calc(100% + var(--_tt-offset));
+    right: 0;
+  }
+
+  .asapn-tooltip-left {
+    right: calc(100% + var(--_tt-offset));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .asapn-tooltip-left-start {
+    right: calc(100% + var(--_tt-offset));
+    top: 0;
+  }
+
+  .asapn-tooltip-left-end {
+    right: calc(100% + var(--_tt-offset));
+    bottom: 0;
+  }
+
+  .asapn-tooltip-right {
+    left: calc(100% + var(--_tt-offset));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .asapn-tooltip-right-start {
+    left: calc(100% + var(--_tt-offset));
+    top: 0;
+  }
+
+  .asapn-tooltip-right-end {
+    left: calc(100% + var(--_tt-offset));
+    bottom: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Arrow Indicator
+     ------------------------------------------------------------------------ */
+  .asapn-tooltip-arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-tooltip-bg);
+    border: var(--border-width-thin) solid var(--color-tooltip-border);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .asapn-tooltip-top .asapn-tooltip-arrow,
+  .asapn-tooltip-top-start .asapn-tooltip-arrow,
+  .asapn-tooltip-top-end .asapn-tooltip-arrow {
+    bottom: -5px;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .asapn-tooltip-top .asapn-tooltip-arrow { left: calc(50% - 4px); }
+  .asapn-tooltip-top-start .asapn-tooltip-arrow { left: var(--space-3); }
+  .asapn-tooltip-top-end .asapn-tooltip-arrow { right: var(--space-3); }
+
+  .asapn-tooltip-bottom .asapn-tooltip-arrow,
+  .asapn-tooltip-bottom-start .asapn-tooltip-arrow,
+  .asapn-tooltip-bottom-end .asapn-tooltip-arrow {
+    top: -5px;
+    border-bottom: 0;
+    border-right: 0;
+  }
+
+  .asapn-tooltip-bottom .asapn-tooltip-arrow { left: calc(50% - 4px); }
+  .asapn-tooltip-bottom-start .asapn-tooltip-arrow { left: var(--space-3); }
+  .asapn-tooltip-bottom-end .asapn-tooltip-arrow { right: var(--space-3); }
+
+  .asapn-tooltip-left .asapn-tooltip-arrow,
+  .asapn-tooltip-left-start .asapn-tooltip-arrow,
+  .asapn-tooltip-left-end .asapn-tooltip-arrow {
+    right: -5px;
+    border-bottom: 0;
+    border-left: 0;
+  }
+
+  .asapn-tooltip-left .asapn-tooltip-arrow { top: calc(50% - 4px); }
+  .asapn-tooltip-left-start .asapn-tooltip-arrow { top: var(--space-2-5); }
+  .asapn-tooltip-left-end .asapn-tooltip-arrow { bottom: var(--space-2-5); }
+
+  .asapn-tooltip-right .asapn-tooltip-arrow,
+  .asapn-tooltip-right-start .asapn-tooltip-arrow,
+  .asapn-tooltip-right-end .asapn-tooltip-arrow {
+    left: -5px;
+    border-top: 0;
+    border-right: 0;
+  }
+
+  .asapn-tooltip-right .asapn-tooltip-arrow { top: calc(50% - 4px); }
+  .asapn-tooltip-right-start .asapn-tooltip-arrow { top: var(--space-2-5); }
+  .asapn-tooltip-right-end .asapn-tooltip-arrow { bottom: var(--space-2-5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-tooltip-content {
+      animation: none;
+    }
+  }
+}

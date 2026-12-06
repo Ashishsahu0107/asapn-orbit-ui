@@ -1,0 +1,16 @@
+{
+  "name": "@asapn/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ASAPN UI design tokens package",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./tokens.css": "./src/tokens.css"
+  }
+}

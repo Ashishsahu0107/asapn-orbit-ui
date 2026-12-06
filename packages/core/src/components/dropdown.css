@@ -1,0 +1,216 @@
+/* ==========================================================================
+   ASAPN UI Core — Dropdown Menu Component System
+   Standalone, token-driven menu styles for HTML, React, and Next.js.
+   ========================================================================== */
+
+@layer asapn.components {
+  @keyframes asapn-dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .asapn-dropdown {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .asapn-dropdown-content {
+    --_dd-min-w: 210px;
+    --_dd-item-py: var(--space-2);
+    --_dd-item-px: var(--space-2-5);
+    --_dd-font-size: var(--text-sm);
+
+    position: absolute;
+    z-index: var(--z-overlay);
+    min-width: var(--_dd-min-w);
+    max-width: calc(100vw - var(--space-6));
+    padding: var(--space-1-5);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-body);
+  }
+
+  .asapn-dropdown-animated {
+    animation: asapn-dropdown-in var(--transition-fast);
+  }
+
+  /* ------------------------------------------------------------------------
+     Placements
+     ------------------------------------------------------------------------ */
+  .asapn-dropdown-bottom-start {
+    top: calc(100% + var(--space-1-5));
+    left: 0;
+  }
+
+  .asapn-dropdown-bottom-end {
+    top: calc(100% + var(--space-1-5));
+    right: 0;
+  }
+
+  .asapn-dropdown-top-start {
+    bottom: calc(100% + var(--space-1-5));
+    left: 0;
+  }
+
+  .asapn-dropdown-top-end {
+    bottom: calc(100% + var(--space-1-5));
+    right: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-dropdown-sm {
+    --_dd-min-w: 170px;
+    --_dd-item-py: var(--space-1-5);
+    --_dd-item-px: var(--space-2);
+    --_dd-font-size: var(--text-2sm);
+  }
+
+  .asapn-dropdown-md {
+    --_dd-min-w: 210px;
+    --_dd-item-py: var(--space-2);
+    --_dd-item-px: var(--space-2-5);
+    --_dd-font-size: var(--text-sm);
+  }
+
+  .asapn-dropdown-lg {
+    --_dd-min-w: 260px;
+    --_dd-item-py: var(--space-2-5);
+    --_dd-item-px: var(--space-3);
+    --_dd-font-size: var(--text-md);
+  }
+
+  /* ------------------------------------------------------------------------
+     Groups, Separators & Menu Items
+     ------------------------------------------------------------------------ */
+  .asapn-dropdown-group-label {
+    padding: var(--space-1-5) var(--_dd-item-px) var(--space-1);
+    color: var(--color-text-subtle);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .asapn-dropdown-separator {
+    height: var(--border-width-thin);
+    margin: var(--space-1-5) var(--space-1);
+    border: 0;
+    background-color: var(--color-border);
+  }
+
+  .asapn-dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2-5);
+    width: 100%;
+    padding: var(--_dd-item-py) var(--_dd-item-px);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--_dd-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-snug);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .asapn-dropdown-item:hover:not(:disabled, .asapn-dropdown-item-disabled),
+  .asapn-dropdown-item:focus-visible:not(:disabled, .asapn-dropdown-item-disabled),
+  .asapn-dropdown-item-active:not(:disabled, .asapn-dropdown-item-disabled) {
+    outline: none;
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .asapn-dropdown-item-destructive {
+    color: var(--color-danger);
+  }
+
+  .asapn-dropdown-item-destructive:hover:not(:disabled, .asapn-dropdown-item-disabled),
+  .asapn-dropdown-item-destructive:focus-visible:not(:disabled, .asapn-dropdown-item-disabled),
+  .asapn-dropdown-item-destructive.asapn-dropdown-item-active {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+
+  .asapn-dropdown-item-disabled,
+  .asapn-dropdown-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .asapn-dropdown-item-main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .asapn-dropdown-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .asapn-dropdown-item-desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-dropdown-item-icon,
+  .asapn-dropdown-item-trailing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--color-text-muted);
+  }
+
+  /* ------------------------------------------------------------------------
+     Nested Submenu
+     ------------------------------------------------------------------------ */
+  .asapn-dropdown-submenu {
+    position: relative;
+  }
+
+  .asapn-dropdown-submenu-content {
+    top: 0;
+    left: calc(100% + var(--space-1));
+  }
+
+  @media (max-width: 640px) {
+    .asapn-dropdown-submenu-content {
+      position: static;
+      margin-top: var(--space-1);
+      margin-left: var(--space-3);
+      box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-dropdown-animated {
+      animation: none;
+    }
+  }
+}

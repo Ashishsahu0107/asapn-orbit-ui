@@ -1,0 +1,78 @@
+/* ==========================================================================
+   ASAPN UI Core — Components Layer
+   Structural layout and surface foundations. UI component modules (buttons,
+   inputs, cards, badges, alerts) will be imported into this layer.
+   ========================================================================== */
+
+@import "./button.css";
+@import "./input.css";
+@import "./textarea.css";
+@import "./select.css";
+@import "./checkbox.css";
+@import "./radio.css";
+@import "./switch.css";
+@import "./badge.css";
+@import "./alert.css";
+@import "./avatar.css";
+@import "./card.css";
+@import "./modal.css";
+@import "./dropdown.css";
+@import "./tooltip.css";
+@import "./popover.css";
+@import "./tabs.css";
+@import "./accordion.css";
+@import "./breadcrumb.css";
+@import "./pagination.css";
+@import "./progress.css";
+@import "./skeleton.css";
+@import "./spinner.css";
+@import "./toast.css";
+@import "./notification-center.css";
+@import "./command-palette.css";
+@import "./date-picker.css";
+@import "./calendar.css";
+@import "./time-picker.css";
+
+@layer asapn.components {
+  .asapn-container {
+    width: min(var(--container-max), calc(100% - var(--space-12)));
+    margin-inline: auto;
+  }
+
+  .asapn-container-sm {
+    width: min(var(--docs-content-max), calc(100% - var(--space-12)));
+    margin-inline: auto;
+  }
+
+  .asapn-surface {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: var(--border-default);
+    border-radius: var(--radius-card);
+    transition: var(--transition-theme);
+  }
+
+  .asapn-surface-soft {
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    border: var(--border-default);
+    border-radius: var(--radius-card);
+    transition: var(--transition-theme);
+  }
+
+  .asapn-surface-elevated {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border: var(--border-default);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-theme);
+  }
+
+  .asapn-divider {
+    width: 100%;
+    height: var(--border-width-thin);
+    border: 0;
+    background-color: var(--color-border);
+  }
+}

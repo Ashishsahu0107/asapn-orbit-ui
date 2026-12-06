@@ -1,0 +1,300 @@
+/* ==========================================================================
+   ASAPN UI — Centralized Design Tokens
+   Minimal, professional visual system with Light and Dark theme support.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Colors — Surfaces & Backgrounds
+     ------------------------------------------------------------------------ */
+  --color-bg: #fbfbfd;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f5f5fa;
+  --color-surface-elevated: #ffffff;
+  --color-header-bg: rgba(251, 251, 253, 0.82);
+  --color-backdrop: rgba(13, 14, 20, 0.45);
+  --color-tooltip-bg: #171725;
+  --color-tooltip-text: #ffffff;
+  --color-tooltip-border: #292b3a;
+
+  /* High-contrast inverse surface (e.g. CTA panel) */
+  --color-inverse-bg: #17152b;
+  --color-inverse-surface: #ffffff;
+  --color-inverse-text: #ffffff;
+  --color-inverse-text-dark: #211c42;
+  --color-inverse-muted: #c1bfd0;
+  --color-inverse-accent: #b8afff;
+  --color-inverse-ring: rgba(177, 165, 255, 0.2);
+  --color-inverse-ring-soft: rgba(177, 165, 255, 0.035);
+  --color-inverse-ring-faint: rgba(177, 165, 255, 0.025);
+  --color-inverse-glow: rgba(120, 104, 246, 0.27);
+  --color-inverse-watermark: rgba(255, 255, 255, 0.055);
+  --color-inverse-watermark-accent: rgba(169, 159, 255, 0.2);
+
+  /* ------------------------------------------------------------------------
+     Colors — Text
+     ------------------------------------------------------------------------ */
+  --color-text: #171725;
+  --color-text-muted: #737386;
+  --color-text-subtle: #9999a9;
+  --color-text-on-primary: #ffffff;
+
+  /* ------------------------------------------------------------------------
+     Colors — Brand & Accent
+     ------------------------------------------------------------------------ */
+  --color-primary: #7868f6;
+  --color-primary-strong: #6251e7;
+  --color-primary-soft: #f0eeff;
+  --color-primary-border: rgba(120, 104, 246, 0.25);
+  --color-primary-border-hover: rgba(120, 104, 246, 0.5);
+  --color-primary-tint: rgba(120, 104, 246, 0.09);
+  --color-primary-glow: rgba(120, 104, 246, 0.17);
+
+  /* ------------------------------------------------------------------------
+     Colors — Borders
+     ------------------------------------------------------------------------ */
+  --color-border: #e9e9f0;
+  --color-border-strong: #d5d5e2;
+  --color-border-focus: var(--color-primary-border-hover);
+
+  /* ------------------------------------------------------------------------
+     Colors — Semantic & Status
+     ------------------------------------------------------------------------ */
+  --color-success: #269c64;
+  --color-success-strong: #1f8253;
+  --color-success-soft: #e7f8ef;
+  --color-success-dot: #42be83;
+  --color-text-on-success: #ffffff;
+  --color-warning: #d18a48;
+  --color-warning-soft: #fdf4eb;
+  --color-text-on-warning: #ffffff;
+  --color-info: #568cda;
+  --color-info-soft: #eef4fd;
+  --color-text-on-info: #ffffff;
+  --color-danger: #e05d5d;
+  --color-danger-strong: #c94848;
+  --color-danger-soft: #fdeeee;
+  --color-text-on-danger: #ffffff;
+
+  /* Showcase & Syntax Accents */
+  --color-accent-emerald: #319b78;
+  --color-accent-amber: #d18a48;
+  --color-syntax-keyword: #9176e9;
+  --color-syntax-string: #329c79;
+  --color-syntax-function: #568cda;
+  --color-syntax-prop: #d18a48;
+  --color-syntax-muted: var(--color-text-muted);
+
+  /* Window Chrome */
+  --color-dot-neutral: #d3d2df;
+  --color-dot-close: #f18e8e;
+  --color-dot-minimize: #e8c878;
+  --color-dot-maximize: #83c99c;
+
+  /* ------------------------------------------------------------------------
+     Typography
+     ------------------------------------------------------------------------ */
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-3xs: 8px;
+  --text-2xs: 9px;
+  --text-xs: 10px;
+  --text-2sm: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 38px;
+  --text-4xl: 42px;
+  --text-hero: clamp(44px, 5vw, 66px);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --leading-none: 1;
+  --leading-tight: 1.08;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  --leading-loose: 1.9;
+  --leading-code: 2.15;
+
+  --tracking-hero: -3.8px;
+  --tracking-display: -2px;
+  --tracking-heading: -1.5px;
+  --tracking-tight: -0.6px;
+  --tracking-normal: 0;
+  --tracking-wide: 1px;
+  --tracking-wider: 1.2px;
+  --tracking-widest: 1.5px;
+
+  /* ------------------------------------------------------------------------
+     Spacing & Layout
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-25: 100px;
+  --space-28: 112px;
+
+  --container-max: 1160px;
+  --container-gutter: 24px;
+  --header-height: 76px;
+  --header-height-mobile: 66px;
+  --sidebar-width: 230px;
+  --docs-content-max: 760px;
+
+  /* ------------------------------------------------------------------------
+     Borders
+     ------------------------------------------------------------------------ */
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-default: var(--border-width-thin) solid var(--color-border);
+  --border-strong: var(--border-width-thin) solid var(--color-border-strong);
+  --border-primary: var(--border-width-thin) solid var(--color-primary-border);
+
+  /* ------------------------------------------------------------------------
+     Radii
+     ------------------------------------------------------------------------ */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-card: 13px;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     Shadows
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 50, 0.04);
+  --shadow-sm: 0 5px 15px rgba(20, 20, 50, 0.06);
+  --shadow-md: 0 12px 35px rgba(20, 20, 50, 0.10);
+  --shadow-lg: 0 15px 45px rgba(30, 25, 70, 0.05);
+  --shadow-xl: 0 24px 70px rgba(29, 25, 73, 0.10);
+  --shadow-primary-sm: 0 5px 15px rgba(120, 104, 246, 0.24);
+  --shadow-primary-md: 0 8px 20px rgba(120, 104, 246, 0.22);
+
+  /* ------------------------------------------------------------------------
+     Transitions & Motion
+     ------------------------------------------------------------------------ */
+  --duration-fast: 180ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-default: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-fast: var(--duration-fast) var(--ease-default);
+  --transition-normal: var(--duration-normal) var(--ease-default);
+  --transition-theme: background-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
+
+  /* ------------------------------------------------------------------------
+     Z-Index
+     ------------------------------------------------------------------------ */
+  --z-base: 1;
+  --z-elevated: 2;
+  --z-sticky: 30;
+  --z-overlay: 50;
+
+  /* ------------------------------------------------------------------------
+     Effects
+     ------------------------------------------------------------------------ */
+  --backdrop-blur: blur(18px);
+  --glow-blur: blur(15px);
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0d0e14;
+  --color-surface: #141620;
+  --color-surface-soft: #191b28;
+  --color-surface-elevated: #1c1f2e;
+  --color-header-bg: rgba(13, 14, 20, 0.84);
+  --color-backdrop: rgba(0, 0, 0, 0.65);
+  --color-tooltip-bg: #1c1f2e;
+  --color-tooltip-text: #f4f3fa;
+  --color-tooltip-border: #383b4f;
+
+  --color-text: #f4f3fa;
+  --color-text-muted: #aaa9bb;
+  --color-text-subtle: #77778b;
+  --color-text-on-primary: #ffffff;
+
+  --color-primary: #978aff;
+  --color-primary-strong: #a99fff;
+  --color-primary-soft: #25213e;
+  --color-primary-border: rgba(151, 138, 255, 0.3);
+  --color-primary-border-hover: rgba(151, 138, 255, 0.55);
+  --color-primary-tint: rgba(151, 138, 255, 0.10);
+  --color-primary-glow: rgba(151, 138, 255, 0.18);
+
+  --color-border: #292b3a;
+  --color-border-strong: #383b4f;
+
+  --color-success: #42be83;
+  --color-success-strong: #56cf96;
+  --color-success-soft: rgba(66, 190, 131, 0.15);
+  --color-text-on-success: #0d0e14;
+  --color-warning: #e5a463;
+  --color-warning-soft: rgba(229, 164, 99, 0.15);
+  --color-text-on-warning: #0d0e14;
+  --color-info: #75a6eb;
+  --color-info-soft: rgba(117, 166, 235, 0.15);
+  --color-text-on-info: #0d0e14;
+  --color-danger: #f18e8e;
+  --color-danger-strong: #f6a4a4;
+  --color-danger-soft: rgba(241, 142, 142, 0.15);
+  --color-text-on-danger: #0d0e14;
+
+  --color-accent-emerald: #42be83;
+  --color-accent-amber: #e5a463;
+  --color-syntax-keyword: #b29eff;
+  --color-syntax-string: #4cd49b;
+  --color-syntax-function: #79aef7;
+  --color-syntax-prop: #e5a463;
+
+  --color-dot-neutral: #34374a;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 35px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 15px 45px rgba(0, 0, 0, 0.32);
+  --shadow-xl: 0 24px 70px rgba(0, 0, 0, 0.45);
+  --shadow-primary-sm: 0 5px 15px rgba(151, 138, 255, 0.20);
+  --shadow-primary-md: 0 8px 20px rgba(151, 138, 255, 0.18);
+}

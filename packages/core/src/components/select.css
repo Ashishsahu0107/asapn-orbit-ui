@@ -1,0 +1,365 @@
+/* ==========================================================================
+   ASAPN UI Core — Select Component System
+   Supports native <select class="asapn-select"> and custom React dropdowns.
+   Reuses .asapn-field, .asapn-label, and .asapn-helper from input.css.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-select-root {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Native HTML Select Wrapper */
+  .asapn-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .asapn-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: var(--space-3-5);
+    width: 7px;
+    height: 7px;
+    border-right: var(--border-width-medium) solid var(--color-text-muted);
+    border-bottom: var(--border-width-medium) solid var(--color-text-muted);
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+    transition: border-color var(--transition-fast);
+  }
+
+  /* Shared Control Tokens (Native Select & Custom Trigger) */
+  .asapn-select,
+  .asapn-select-trigger {
+    --_sel-height: 40px;
+    --_sel-px: var(--space-3-5);
+    --_sel-font-size: var(--text-md);
+    --_sel-radius: var(--radius-lg);
+    --_sel-border: var(--color-border);
+    --_sel-border-hover: var(--color-border-strong);
+    --_sel-border-focus: var(--color-border-focus);
+    --_sel-ring: var(--color-primary-tint);
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: var(--_sel-height);
+    border: var(--border-width-thin) solid var(--_sel-border);
+    border-radius: var(--_sel-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--_sel-font-size);
+    line-height: var(--leading-normal);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .asapn-select {
+    appearance: none;
+    padding: var(--space-0) var(--space-9) var(--space-0) var(--_sel-px);
+  }
+
+  .asapn-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--_sel-px);
+    text-align: left;
+  }
+
+  .asapn-select:hover:not(:disabled, [aria-disabled="true"]),
+  .asapn-select-trigger:hover:not(:disabled, [aria-disabled="true"], .asapn-select-disabled) {
+    border-color: var(--_sel-border-hover);
+  }
+
+  .asapn-select:focus,
+  .asapn-select:focus-visible,
+  .asapn-select-trigger:focus,
+  .asapn-select-trigger:focus-visible,
+  .asapn-select-trigger[aria-expanded="true"] {
+    outline: none;
+    border-color: var(--_sel-border-focus);
+    box-shadow: 0 0 0 3px var(--_sel-ring);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-select-xs {
+    --_sel-height: 28px;
+    --_sel-px: var(--space-2-5);
+    --_sel-font-size: var(--text-2sm);
+    --_sel-radius: var(--radius-sm);
+  }
+
+  .asapn-select-sm {
+    --_sel-height: 34px;
+    --_sel-px: var(--space-3);
+    --_sel-font-size: var(--text-sm);
+    --_sel-radius: var(--radius-md);
+  }
+
+  .asapn-select-md {
+    --_sel-height: 40px;
+    --_sel-px: var(--space-3-5);
+    --_sel-font-size: var(--text-md);
+    --_sel-radius: var(--radius-lg);
+  }
+
+  .asapn-select-lg {
+    --_sel-height: 46px;
+    --_sel-px: var(--space-4);
+    --_sel-font-size: var(--text-base);
+    --_sel-radius: var(--radius-lg);
+  }
+
+  .asapn-select-xl {
+    --_sel-height: 52px;
+    --_sel-px: var(--space-4-5);
+    --_sel-font-size: var(--text-lg);
+    --_sel-radius: var(--radius-xl);
+  }
+
+  /* ------------------------------------------------------------------------
+     States
+     ------------------------------------------------------------------------ */
+  .asapn-select-error {
+    --_sel-border: var(--color-danger);
+    --_sel-border-hover: var(--color-danger);
+    --_sel-border-focus: var(--color-danger);
+    --_sel-ring: var(--color-danger-soft);
+  }
+
+  .asapn-select-success {
+    --_sel-border: var(--color-success);
+    --_sel-border-hover: var(--color-success);
+    --_sel-border-focus: var(--color-success);
+    --_sel-ring: var(--color-success-soft);
+  }
+
+  .asapn-select-warning {
+    --_sel-border: var(--color-warning);
+    --_sel-border-hover: var(--color-warning);
+    --_sel-border-focus: var(--color-warning);
+    --_sel-ring: var(--color-warning-soft);
+  }
+
+  .asapn-select:disabled,
+  .asapn-select-trigger:disabled,
+  .asapn-select-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--color-surface-soft);
+  }
+
+  /* ------------------------------------------------------------------------
+     Trigger Content, Tags & Actions
+     ------------------------------------------------------------------------ */
+  .asapn-select-value-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .asapn-select-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .asapn-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .asapn-select-placeholder {
+    color: var(--color-text-subtle);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .asapn-select-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .asapn-select-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: var(--text-2sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+  }
+
+  .asapn-select-tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+
+  .asapn-select-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+
+  .asapn-select-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .asapn-select-clear:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-select-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast);
+  }
+
+  .asapn-select-trigger[aria-expanded="true"] .asapn-select-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ------------------------------------------------------------------------
+     Dropdown Popover, Search & Options
+     ------------------------------------------------------------------------ */
+  .asapn-select-popover {
+    position: absolute;
+    top: calc(100% + var(--space-1-5));
+    left: 0;
+    right: 0;
+    z-index: var(--z-overlay);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface-elevated);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .asapn-select-search-wrap {
+    padding: var(--space-2);
+    border-bottom: var(--border-default);
+    background-color: var(--color-surface);
+  }
+
+  .asapn-select-search {
+    width: 100%;
+    height: 32px;
+    padding: var(--space-0) var(--space-2-5);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    outline: none;
+    transition: border-color var(--transition-fast);
+  }
+
+  .asapn-select-search:focus {
+    border-color: var(--color-border-focus);
+  }
+
+  .asapn-select-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: var(--space-1-5);
+    margin: 0;
+    list-style: none;
+  }
+
+  .asapn-select-group-label {
+    padding: var(--space-2) var(--space-2-5) var(--space-1);
+    color: var(--color-text-subtle);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .asapn-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2-5);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .asapn-select-option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .asapn-select-option-active {
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-select-option-selected {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .asapn-select-option-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .asapn-select-empty {
+    padding: var(--space-4) var(--space-3);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+}
