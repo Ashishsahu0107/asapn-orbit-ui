@@ -1,0 +1,6 @@
+/* ==========================================================================
+   ASAPN UI Core — Design Tokens Layer
+   Re-exports centralized @asapn/tokens CSS custom properties.
+   ========================================================================== */
+
+@import "@asapn/tokens/tokens.css";

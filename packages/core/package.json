@@ -1,15 +1,38 @@
 {
   "name": "@asapn/core",
   "version": "0.1.0",
-  "private": true,
-  "description": "ASAPN UI core CSS architecture",
-  "style": "./src/index.css",
+  "license": "MIT",
+  "type": "module",
+  "description": "Core CSS framework for ASAPN UI.",
+  "style": "./dist/styles.css",
+  "main": "./dist/styles.css",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build-css.mjs",
+    "test": "npm run build && node scripts/validate-css.mjs"
+  },
+  "dependencies": {
+    "@asapn/tokens": "^0.1.0",
+    "@asapn/themes": "^0.1.0"
+  },
   "exports": {
-    ".": "./src/index.css",
-    "./core.css": "./src/index.css",
-    "./themes.css": "./src/themes/index.css",
-    "./base.css": "./src/base/index.css",
-    "./components.css": "./src/components/index.css",
+    ".": "./dist/styles.css",
+    "./styles.css": "./dist/styles.css",
+    "./styles.min.css": "./dist/styles.min.css",
+    "./core.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./themes.css": "./dist/themes.css",
+    "./base.css": "./dist/base.css",
+    "./layout.css": "./dist/layout.css",
+    "./animations.css": "./dist/animations.css",
+    "./components.css": "./dist/components.css",
     "./components/button.css": "./src/components/button.css",
     "./components/input.css": "./src/components/input.css",
     "./components/textarea.css": "./src/components/textarea.css",
@@ -38,7 +61,8 @@
     "./components/date-picker.css": "./src/components/date-picker.css",
     "./components/calendar.css": "./src/components/calendar.css",
     "./components/time-picker.css": "./src/components/time-picker.css",
-    "./utilities.css": "./src/utilities/index.css",
-    "./responsive.css": "./src/responsive/index.css"
+    "./utilities.css": "./dist/utilities.css",
+    "./responsive.css": "./dist/responsive.css",
+    "./src/*": "./src/*"
   }
 }

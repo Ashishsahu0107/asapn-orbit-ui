@@ -1,0 +1,31 @@
+/* ==========================================================================
+   ASAPN UI Core — Layout Layer
+   Containers, stacks, clusters, and responsive grid primitives.
+   ========================================================================== */
+
+@layer asapn.layout {
+  .asapn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .asapn-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .asapn-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .asapn-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+}

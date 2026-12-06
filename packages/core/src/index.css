@@ -3,10 +3,13 @@
    Standalone, Tailwind-free modular CSS foundation.
    ========================================================================== */
 
-@layer asapn.tokens, asapn.themes, asapn.base, asapn.components, asapn.utilities, asapn.responsive;
+@layer asapn.tokens, asapn.themes, asapn.base, asapn.layout, asapn.components, asapn.utilities, asapn.animations, asapn.responsive;
 
+@import "./tokens/index.css";
 @import "./themes/index.css";
 @import "./base/index.css";
+@import "./layout/index.css";
 @import "./components/index.css";
 @import "./utilities/index.css";
+@import "./animations/index.css";
 @import "./responsive/index.css";

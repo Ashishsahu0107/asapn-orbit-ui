@@ -1,0 +1,36 @@
+{
+  "name": "@asapn/themes",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "ASAPN UI light and dark theme styles",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "style": "./src/index.css",
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./themes.css": "./src/index.css",
+    "./light.css": "./src/light.css",
+    "./dark.css": "./src/dark.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', '{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@asapn/tokens": "^0.1.0"
+  }
+}

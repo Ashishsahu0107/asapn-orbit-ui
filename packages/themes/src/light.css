@@ -1,0 +1,18 @@
+@layer asapn.themes {
+  .asapn-theme-light {
+    color-scheme: light;
+    --color-bg: #fbfbfd;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f5f5fa;
+    --color-surface-elevated: #ffffff;
+    --color-header-bg: rgba(251, 251, 253, 0.82);
+    --color-text: #171725;
+    --color-text-muted: #737386;
+    --color-text-subtle: #9999a9;
+    --color-primary: #7868f6;
+    --color-primary-strong: #6251e7;
+    --color-primary-soft: #f0eeff;
+    --color-border: #e9e9f0;
+    --color-border-strong: #d5d5e2;
+  }
+}

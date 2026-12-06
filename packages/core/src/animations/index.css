@@ -1,0 +1,64 @@
+/* ==========================================================================
+   ASAPN UI Core — Animations & Transitions Layer
+   Reusable motion utilities respecting prefers-reduced-motion.
+   ========================================================================== */
+
+@layer asapn.animations {
+  .asapn-transition-fast {
+    transition: all var(--transition-fast);
+  }
+
+  .asapn-transition-base {
+    transition: all var(--transition-base);
+  }
+
+  .asapn-fade-in {
+    animation: asapn-core-fade-in var(--transition-base) ease-out;
+  }
+
+  .asapn-scale-in {
+    animation: asapn-core-scale-in var(--transition-fast) ease-out;
+  }
+
+  .asapn-slide-up {
+    animation: asapn-core-slide-up var(--transition-base) ease-out;
+  }
+
+  @keyframes asapn-core-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes asapn-core-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes asapn-core-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-transition-fast,
+    .asapn-transition-base,
+    .asapn-fade-in,
+    .asapn-scale-in,
+    .asapn-slide-up {
+      animation: none;
+      transition: none;
+    }
+  }
+}

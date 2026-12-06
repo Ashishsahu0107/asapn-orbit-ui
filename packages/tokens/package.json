@@ -1,14 +1,24 @@
 {
   "name": "@asapn/tokens",
   "version": "0.1.0",
-  "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "ASAPN UI design tokens package",
   "main": "./src/index.js",
+  "module": "./src/index.js",
   "types": "./src/index.d.ts",
+  "style": "./src/tokens.css",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
+      "import": "./src/index.js",
       "default": "./src/index.js"
     },
     "./tokens.css": "./src/tokens.css"
