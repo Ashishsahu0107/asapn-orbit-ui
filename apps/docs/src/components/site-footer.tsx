@@ -4,7 +4,7 @@ const footerLinks = [
   { label: "Documentation", href: "/docs" },
   { label: "Components", href: "/#components" },
   { label: "Why ASAPN", href: "/#features" },
-  { label: "GitHub", href: "https://github.com", external: true },
+  { label: "GitHub", href: "https://github.com/Ashishsahu0107/asapn-orbit-ui", external: true },
 ];
 
 export function SiteFooter() {

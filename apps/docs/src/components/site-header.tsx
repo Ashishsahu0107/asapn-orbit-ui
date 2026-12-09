@@ -59,7 +59,7 @@ export function SiteHeader() {
         <div className="header-actions">
           <a
             className="github-link"
-            href="https://github.com"
+            href="https://github.com/Ashishsahu0107/asapn-orbit-ui"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
@@ -102,7 +102,7 @@ export function SiteHeader() {
             <div className="mobile-nav-footer">
               <a
                 className="mobile-nav-link"
-                href="https://github.com"
+                href="https://github.com/Ashishsahu0107/asapn-orbit-ui"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setMobileOpen(false)}
