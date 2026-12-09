@@ -1,0 +1,299 @@
+/* ==========================================================================
+   ASAPN UI Core — File Upload & Dropzone Component System
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .asapn-upload-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* Dropzone / Trigger Area */
+  .asapn-upload-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-card);
+    border: var(--border-width-medium) dashed var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard);
+  }
+
+  .asapn-upload-dropzone:hover:not([data-disabled="true"]):not([data-readonly="true"]) {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-upload-dropzone:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .asapn-upload-dropzone[data-dragging="true"] {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    box-shadow: 0 0 0 2px var(--color-primary-soft);
+  }
+
+  .asapn-upload-dropzone[data-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .asapn-upload-dropzone[data-disabled="true"] {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    background-color: var(--color-surface-muted);
+  }
+
+  .asapn-upload-dropzone[data-readonly="true"] {
+    cursor: default;
+    background-color: var(--color-surface-soft);
+  }
+
+  /* Sizes */
+  .asapn-upload-sm .asapn-upload-dropzone {
+    padding: var(--space-4);
+    gap: var(--space-1);
+    border-radius: var(--radius-md);
+  }
+
+  .asapn-upload-md .asapn-upload-dropzone {
+    padding: var(--space-6);
+  }
+
+  .asapn-upload-lg .asapn-upload-dropzone {
+    padding: var(--space-8);
+    gap: var(--space-3);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Variants */
+  .asapn-upload-variant-compact .asapn-upload-dropzone {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .asapn-upload-variant-button .asapn-upload-dropzone {
+    display: inline-flex;
+    flex-direction: row;
+    width: auto;
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-4);
+    border-style: solid;
+    border-width: var(--border-width-thin);
+  }
+
+  .asapn-upload-variant-avatar .asapn-upload-dropzone,
+  .asapn-upload-variant-profile .asapn-upload-dropzone {
+    width: 6.5rem;
+    height: 6.5rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .asapn-upload-variant-avatar .asapn-upload-avatar-img,
+  .asapn-upload-variant-profile .asapn-upload-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+  }
+
+  .asapn-upload-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-muted);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .asapn-upload-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+  }
+
+  .asapn-upload-description,
+  .asapn-upload-helper {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .asapn-upload-error-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-danger);
+    font-weight: var(--font-medium);
+  }
+
+  /* File List & Grid */
+  .asapn-upload-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .asapn-upload-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .asapn-upload-list.asapn-upload-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .asapn-upload-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    border: var(--border-width-thin) solid var(--color-border);
+    background-color: var(--color-surface);
+    min-width: 0;
+  }
+
+  .asapn-upload-preview-grid .asapn-upload-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .asapn-upload-item[data-status="failed"] {
+    border-color: var(--color-danger);
+  }
+
+  .asapn-upload-item[data-status="uploaded"] {
+    border-color: var(--color-success);
+  }
+
+  .asapn-upload-thumb {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--color-surface-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .asapn-upload-preview-grid .asapn-upload-thumb {
+    width: 100%;
+    height: 7.5rem;
+  }
+
+  .asapn-upload-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .asapn-upload-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .asapn-upload-item-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .asapn-upload-item-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    flex-wrap: wrap;
+  }
+
+  .asapn-upload-item-error {
+    font-size: var(--text-xs);
+    color: var(--color-danger);
+  }
+
+  .asapn-upload-item-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+
+  .asapn-upload-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    border: var(--border-width-thin) solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .asapn-upload-action-btn:hover:not(:disabled) {
+    background-color: var(--color-surface-muted);
+  }
+
+  .asapn-upload-action-btn:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-upload-dropzone {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   ASAPN UI Core — Toggle Group Component System
+   Standalone, token-driven single & multiple toggle group styles.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-tg-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    max-width: 100%;
+    font-family: var(--font-body);
+  }
+
+  .asapn-tg-wrap-full {
+    display: flex;
+    width: 100%;
+  }
+
+  .asapn-tg-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  .asapn-tg {
+    --_tg-py: var(--space-1-5);
+    --_tg-px: var(--space-3);
+    --_tg-font-size: var(--text-sm);
+    --_tg-radius: var(--radius-md);
+    --_tg-gap: var(--space-1-5);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--_tg-gap);
+    max-width: 100%;
+  }
+
+  .asapn-tg-full {
+    display: flex;
+    width: 100%;
+  }
+
+  .asapn-tg-full .asapn-tg-item {
+    flex: 1 1 0%;
+  }
+
+  .asapn-tg-vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes
+     ------------------------------------------------------------------------ */
+  .asapn-tg-sm {
+    --_tg-py: var(--space-1);
+    --_tg-px: var(--space-2-5);
+    --_tg-font-size: var(--text-xs);
+    --_tg-radius: var(--radius-sm);
+  }
+
+  .asapn-tg-md {
+    --_tg-py: var(--space-1-5);
+    --_tg-px: var(--space-3);
+    --_tg-font-size: var(--text-sm);
+    --_tg-radius: var(--radius-md);
+  }
+
+  .asapn-tg-lg {
+    --_tg-py: var(--space-2);
+    --_tg-px: var(--space-4);
+    --_tg-font-size: var(--text-base);
+    --_tg-radius: var(--radius-lg);
+  }
+
+  /* ------------------------------------------------------------------------
+     Items
+     ------------------------------------------------------------------------ */
+  .asapn-tg-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1-5);
+    padding: var(--_tg-py) var(--_tg-px);
+    border: var(--border-default);
+    border-radius: var(--_tg-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: var(--_tg-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-snug);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .asapn-tg-item:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-surface-soft);
+    color: var(--color-text);
+  }
+
+  .asapn-tg-item:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .asapn-tg-item[data-state="on"],
+  .asapn-tg-item[aria-pressed="true"],
+  .asapn-tg-item[aria-checked="true"] {
+    background-color: var(--color-primary-soft);
+    border-color: var(--color-primary-border);
+    color: var(--color-primary-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .asapn-tg-item:disabled,
+  .asapn-tg-item[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .asapn-tg-item-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .asapn-tg-item-desc {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-subtle);
+  }
+
+  .asapn-tg-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Variants
+     ------------------------------------------------------------------------ */
+  .asapn-tg-pill {
+    --_tg-radius: var(--radius-pill);
+  }
+
+  .asapn-tg-segmented {
+    --_tg-gap: 2px;
+    padding: 3px;
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-soft);
+  }
+
+  .asapn-tg-segmented .asapn-tg-item {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .asapn-tg-segmented .asapn-tg-item[data-state="on"] {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .asapn-tg-outlined .asapn-tg-item {
+    border-color: var(--color-border-strong);
+    background-color: transparent;
+  }
+
+  .asapn-tg-outlined .asapn-tg-item[data-state="on"] {
+    border-color: var(--color-primary);
+    color: var(--color-primary-strong);
+    background-color: var(--color-primary-tint);
+  }
+
+  .asapn-tg-filled .asapn-tg-item[data-state="on"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-tg-item {
+      transition: none;
+    }
+  }
+}

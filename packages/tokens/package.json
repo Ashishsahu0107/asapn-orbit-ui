@@ -3,24 +3,34 @@
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
-  "description": "ASAPN UI design tokens package",
-  "main": "./src/index.js",
-  "module": "./src/index.js",
-  "types": "./src/index.d.ts",
-  "style": "./src/tokens.css",
+  "sideEffects": false,
+  "description": "Centralized design tokens for ASAPN UI (CSS variables, TypeScript, JS, and JSON).",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "style": "./dist/css.css",
   "files": [
+    "dist",
     "src",
     "README.md"
   ],
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/build-tokens.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js",
-      "default": "./src/index.js"
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
     },
-    "./tokens.css": "./src/tokens.css"
+    "./css": "./dist/css.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json"
   }
 }

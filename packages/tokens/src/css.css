@@ -1,0 +1,22 @@
+/* ==========================================================================
+   ASAPN UI — Token CSS Entry Point
+   Exposes centralized tokens plus --asapn-* semantic aliases.
+   ========================================================================== */
+
+@import "./tokens.css";
+
+:root {
+  --asapn-primary: var(--color-primary);
+  --asapn-primary-strong: var(--color-primary-strong);
+  --asapn-primary-soft: var(--color-primary-soft);
+  --asapn-bg: var(--color-bg);
+  --asapn-surface: var(--color-surface);
+  --asapn-text: var(--color-text);
+  --asapn-text-muted: var(--color-text-muted);
+  --asapn-text-inverse: var(--color-text-on-primary);
+  --asapn-border: var(--color-border);
+  --asapn-radius-sm: var(--radius-sm);
+  --asapn-radius-md: var(--radius-md);
+  --asapn-radius-lg: var(--radius-lg);
+  --asapn-radius-full: var(--radius-full);
+}

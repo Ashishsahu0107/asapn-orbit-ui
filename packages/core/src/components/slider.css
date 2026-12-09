@@ -1,0 +1,279 @@
+/* ==========================================================================
+   ASAPN UI Core — Slider Component System
+   Standalone, token-driven single, range, vertical, stepped & marked sliders.
+   ========================================================================== */
+
+@layer asapn.components {
+  .asapn-slider {
+    --_sl-track-size: 6px;
+    --_sl-thumb-size: 18px;
+    --_sl-color: var(--color-primary);
+    --_sl-track-bg: var(--color-surface-soft);
+    --_sl-font-size: var(--text-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--_sl-font-size);
+    color: var(--color-text);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sizes & Colors
+     ------------------------------------------------------------------------ */
+  .asapn-slider-sm {
+    --_sl-track-size: 4px;
+    --_sl-thumb-size: 14px;
+    --_sl-font-size: var(--text-xs);
+  }
+
+  .asapn-slider-md {
+    --_sl-track-size: 6px;
+    --_sl-thumb-size: 18px;
+    --_sl-font-size: var(--text-sm);
+  }
+
+  .asapn-slider-lg {
+    --_sl-track-size: 8px;
+    --_sl-thumb-size: 22px;
+    --_sl-font-size: var(--text-base);
+  }
+
+  .asapn-slider-primary {
+    --_sl-color: var(--color-primary);
+  }
+
+  .asapn-slider-secondary {
+    --_sl-color: var(--color-primary-strong);
+  }
+
+  .asapn-slider-success {
+    --_sl-color: var(--color-success);
+  }
+
+  .asapn-slider-warning {
+    --_sl-color: var(--color-warning);
+  }
+
+  .asapn-slider-danger {
+    --_sl-color: var(--color-danger);
+  }
+
+  /* ------------------------------------------------------------------------
+     Header & Labels
+     ------------------------------------------------------------------------ */
+  .asapn-slider-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .asapn-slider-label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+  }
+
+  .asapn-slider-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+  }
+
+  /* ------------------------------------------------------------------------
+     Control, Track, Range & Thumb
+     ------------------------------------------------------------------------ */
+  .asapn-slider-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: calc(var(--_sl-thumb-size) + var(--space-2));
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  .asapn-slider-vertical {
+    width: auto;
+    align-items: center;
+  }
+
+  .asapn-slider-vertical .asapn-slider-control {
+    width: calc(var(--_sl-thumb-size) + var(--space-4));
+    height: 200px;
+    justify-content: center;
+  }
+
+  .asapn-slider-track {
+    position: relative;
+    width: 100%;
+    height: var(--_sl-track-size);
+    background-color: var(--_sl-track-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .asapn-slider-vertical .asapn-slider-track {
+    width: var(--_sl-track-size);
+    height: 100%;
+  }
+
+  .asapn-slider-segmented .asapn-slider-track {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(20% - 2px),
+      var(--color-surface) calc(20% - 2px),
+      var(--color-surface) 20%
+    );
+  }
+
+  .asapn-slider-range {
+    position: absolute;
+    inset-block: 0;
+    background-color: var(--_sl-color);
+    border-radius: inherit;
+    transition: left var(--transition-fast), width var(--transition-fast);
+  }
+
+  .asapn-slider-vertical .asapn-slider-range {
+    inset-block: auto;
+    inset-inline: 0;
+    transition: bottom var(--transition-fast), height var(--transition-fast);
+  }
+
+  .asapn-slider-thumb {
+    position: absolute;
+    top: 50%;
+    width: var(--_sl-thumb-size);
+    height: var(--_sl-thumb-size);
+    padding: 0;
+    border: 2px solid var(--_sl-color);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    transition:
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .asapn-slider-vertical .asapn-slider-thumb {
+    top: auto;
+    left: 50%;
+    transform: translate(-50%, 50%);
+  }
+
+  .asapn-slider-filled .asapn-slider-thumb {
+    background-color: var(--_sl-color);
+    border-color: var(--color-surface);
+  }
+
+  .asapn-slider-outlined .asapn-slider-thumb {
+    background-color: var(--color-surface);
+    border-width: 3px;
+  }
+
+  .asapn-slider-thumb:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .asapn-slider-vertical .asapn-slider-thumb:hover:not(:disabled) {
+    transform: translate(-50%, 50%) scale(1.1);
+  }
+
+  .asapn-slider-thumb:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .asapn-slider-thumb[data-dragging="true"] {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Tooltip & Marks
+     ------------------------------------------------------------------------ */
+  .asapn-slider-tooltip {
+    position: absolute;
+    bottom: calc(100% + var(--space-1-5));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px var(--space-1-5);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-tooltip-bg);
+    color: var(--color-tooltip-text);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .asapn-slider-marks {
+    position: relative;
+    width: 100%;
+    height: 20px;
+  }
+
+  .asapn-slider-mark {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-subtle);
+    font-family: inherit;
+    font-size: var(--text-2xs);
+    cursor: pointer;
+  }
+
+  .asapn-slider-mark-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-strong);
+  }
+
+  .asapn-slider-mark[data-active="true"] .asapn-slider-mark-dot {
+    background-color: var(--_sl-color);
+  }
+
+  .asapn-slider-mark[data-active="true"] {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* ------------------------------------------------------------------------
+     Disabled, ReadOnly & Reduced Motion
+     ------------------------------------------------------------------------ */
+  .asapn-slider-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .asapn-slider-readonly .asapn-slider-control,
+  .asapn-slider-readonly .asapn-slider-thumb {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asapn-slider-range,
+    .asapn-slider-thumb {
+      transition: none;
+    }
+  }
+}

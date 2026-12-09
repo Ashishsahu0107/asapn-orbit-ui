@@ -68,6 +68,12 @@ const sidebarGroups: NavGroup[] = [
       { label: "Date Picker", href: "/docs/components/date-picker" },
       { label: "Calendar", href: "/docs/components/calendar" },
       { label: "Time Picker", href: "/docs/components/time-picker" },
+      { label: "Slider", href: "/docs/components/slider" },
+      { label: "Toggle Group", href: "/docs/components/toggle-group" },
+      { label: "Radio Card", href: "/docs/components/radio-card" },
+      { label: "Choice Card", href: "/docs/components/choice-card" },
+      { label: "File Upload", href: "/docs/components/file-upload" },
+      { label: "Data Table", href: "/docs/components/data-table" },
     ],
   },
 ];

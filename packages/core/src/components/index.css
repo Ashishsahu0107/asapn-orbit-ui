@@ -32,6 +32,11 @@
 @import "./date-picker.css";
 @import "./calendar.css";
 @import "./time-picker.css";
+@import "./slider.css";
+@import "./toggle-group.css";
+@import "./choice-card.css";
+@import "./file-upload.css";
+@import "./data-table.css";
 
 @layer asapn.components {
   .asapn-container {

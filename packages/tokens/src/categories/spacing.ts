@@ -1,0 +1,27 @@
+export const spacing = {
+  0: "var(--space-0)",
+  1: "var(--space-1)",
+  "1.5": "var(--space-1-5)",
+  2: "var(--space-2)",
+  "2.5": "var(--space-2-5)",
+  3: "var(--space-3)",
+  "3.5": "var(--space-3-5)",
+  4: "var(--space-4)",
+  "4.5": "var(--space-4-5)",
+  5: "var(--space-5)",
+  6: "var(--space-6)",
+  7: "var(--space-7)",
+  8: "var(--space-8)",
+  9: "var(--space-9)",
+  10: "var(--space-10)",
+  12: "var(--space-12)",
+  14: "var(--space-14)",
+  16: "var(--space-16)",
+  18: "var(--space-18)",
+  20: "var(--space-20)",
+  24: "var(--space-24)",
+  25: "var(--space-25)",
+  28: "var(--space-28)",
+} as const;
+
+export type SpacingTokens = typeof spacing;

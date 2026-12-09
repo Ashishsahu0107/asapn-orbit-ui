@@ -11,7 +11,7 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "@asapn/tokens": ["packages/tokens/src/index.d.ts"],
+      "@asapn/tokens": ["packages/tokens/src/index.ts"],
       "@asapn/themes": ["packages/themes/src/index.ts"],
       "@asapn/icons": ["packages/icons/src/index.ts"],
       "@asapn/react": ["packages/react/src/index.ts"]

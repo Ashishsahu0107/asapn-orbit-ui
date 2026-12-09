@@ -179,6 +179,95 @@
     line-height: var(--leading-normal);
   }
 
+  /* Semantic Colors */
+  .asapn-switch-primary {
+    --_sw-color: var(--color-primary);
+  }
+
+  .asapn-switch-secondary {
+    --_sw-color: var(--color-primary-strong);
+  }
+
+  .asapn-switch-success {
+    --_sw-color: var(--color-success);
+  }
+
+  .asapn-switch-warning {
+    --_sw-color: var(--color-warning);
+  }
+
+  .asapn-switch-danger {
+    --_sw-color: var(--color-danger);
+  }
+
+  .asapn-switch-control[class*="asapn-switch-"] .asapn-switch:checked + .asapn-switch-track {
+    border-color: var(--_sw-color, var(--color-primary));
+    background-color: var(--_sw-color, var(--color-primary));
+  }
+
+  /* Switch Variants */
+  .asapn-switch-outline .asapn-switch-track {
+    background-color: transparent;
+    border-width: 2px;
+  }
+
+  .asapn-switch-outline .asapn-switch:checked + .asapn-switch-track {
+    background-color: transparent;
+    border-color: var(--_sw-color, var(--color-primary));
+  }
+
+  .asapn-switch-outline .asapn-switch:checked + .asapn-switch-track .asapn-switch-thumb {
+    background-color: var(--_sw-color, var(--color-primary));
+  }
+
+  .asapn-switch-filled .asapn-switch-track {
+    background-color: var(--color-border);
+  }
+
+  .asapn-switch-compact {
+    --_sw-width: 30px;
+    --_sw-height: 16px;
+    --_sw-thumb: 10px;
+  }
+
+  .asapn-switch-labeled {
+    --_sw-width: 56px;
+    --_sw-height: 24px;
+    --_sw-thumb: 18px;
+  }
+
+  .asapn-switch-state-label {
+    position: absolute;
+    font-size: var(--text-3xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    color: var(--color-text-muted);
+  }
+
+  .asapn-switch-state-label-on {
+    left: 6px;
+    color: var(--color-text-on-primary);
+  }
+
+  .asapn-switch-state-label-off {
+    right: 6px;
+  }
+
+  .asapn-switch-thumb-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 9px;
+  }
+
+  .asapn-switch-readonly {
+    cursor: default;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .asapn-switch-track,
     .asapn-switch-thumb {

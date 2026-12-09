@@ -61,6 +61,11 @@
     "./components/date-picker.css": "./src/components/date-picker.css",
     "./components/calendar.css": "./src/components/calendar.css",
     "./components/time-picker.css": "./src/components/time-picker.css",
+    "./components/slider.css": "./src/components/slider.css",
+    "./components/toggle-group.css": "./src/components/toggle-group.css",
+    "./components/choice-card.css": "./src/components/choice-card.css",
+    "./components/file-upload.css": "./src/components/file-upload.css",
+    "./components/data-table.css": "./src/components/data-table.css",
     "./utilities.css": "./dist/utilities.css",
     "./responsive.css": "./dist/responsive.css",
     "./src/*": "./src/*"
