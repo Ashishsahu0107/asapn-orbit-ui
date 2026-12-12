@@ -94,6 +94,10 @@
   --color-border: #e9e9f0;
   --color-border-strong: #d5d5e2;
   --color-border-focus: var(--color-primary-border-hover);
+  --color-focus-ring: var(--color-primary);
+  --shadow-focus: 0 0 0 3px var(--color-primary-tint);
+  --focus-ring-width: var(--border-width-medium);
+  --focus-ring-offset: 2px;
 
   /* ------------------------------------------------------------------------
      Colors — Semantic & Status
@@ -301,6 +305,8 @@
 
   --color-border: #292b3a;
   --color-border-strong: #383b4f;
+  --color-focus-ring: var(--orbit-primary-light);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
 
   --color-success: var(--orbit-success);
   --color-success-strong: var(--orbit-success-dark);

@@ -39,7 +39,7 @@
     --_input-radius: var(--radius-lg);
     --_input-border: var(--color-border);
     --_input-border-hover: var(--color-border-strong);
-    --_input-border-focus: var(--color-border-focus);
+    --_input-border-focus: var(--color-primary);
     --_input-ring: var(--color-primary-tint);
 
     position: relative;
@@ -65,7 +65,7 @@
 
   .asapn-input-wrap:focus-within:not(.asapn-input-disabled) {
     border-color: var(--_input-border-focus);
-    box-shadow: 0 0 0 3px var(--_input-ring);
+    box-shadow: 0 0 0 2px var(--_input-ring);
   }
 
   .asapn-input {

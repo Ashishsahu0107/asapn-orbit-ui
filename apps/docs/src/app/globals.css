@@ -1696,6 +1696,43 @@ button {
   font-size: var(--text-sm);
 }
 
+.component-doc-section {
+  margin-top: var(--space-8);
+}
+
+.component-doc-section h2 {
+  margin-bottom: var(--space-4);
+}
+
+.component-api-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.component-api-table th,
+.component-api-table td {
+  padding: var(--space-3);
+  border-bottom: var(--border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.component-api-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.component-api-table th {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
 /* Global documentation search */
 .global-search-trigger {
   display: inline-flex;
@@ -1712,6 +1749,12 @@ button {
   font: inherit;
   font-size: var(--text-sm);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.global-search-trigger:focus-visible {
+  outline: var(--border-width-thin) solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-focus);
 }
 
 .global-search-trigger:hover {

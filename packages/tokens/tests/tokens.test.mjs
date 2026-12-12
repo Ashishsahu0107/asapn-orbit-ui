@@ -55,6 +55,8 @@ test("emits valid CSS token entrypoints with --color-* and --asapn-* variables",
   const cssEntry = fs.readFileSync(path.join(pkgRoot, "dist/css.css"), "utf8");
 
   assert.match(tokensCss, /--orbit-primary:\s*#2563EB/);
+  assert.match(tokensCss, /--color-focus-ring:\s*var\(--color-primary\)/);
+  assert.match(tokensCss, /--shadow-focus:/);
   assert.match(tokensCss, /:root\[data-theme="dark"\]/);
   assert.match(cssEntry, /--asapn-primary:\s*var\(--color-primary\)/);
   assert.match(cssEntry, /--asapn-text-inverse:\s*var\(--color-text-on-primary\)/);

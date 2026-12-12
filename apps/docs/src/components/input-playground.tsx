@@ -56,7 +56,20 @@ export function InputPlayground() {
     .filter(Boolean)
     .join("\n  ");
 
-  const reactCode = `<Input\n  ${reactProps}\n/>`;
+  const reactCode = `import { useState } from "react";
+import { Input } from "@asapn/react";
+
+export default function InputExample() {
+  const [value, setValue] = useState("");
+
+  return (
+    <Input
+      ${reactProps.replace(/\n  /g, "\n      ").replace(/"/g, '"')}
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+    />
+  );
+}`;
 
   const htmlCode = `<div class="${fullWidth ? "asapn-field asapn-field-full" : "asapn-field"}">\n  <label for="demo-input" class="asapn-label">Workspace field</label>\n  <div class="${wrapClass}">\n    <input id="demo-input" type="${type}" class="asapn-input" placeholder="Enter ${type}..."${required ? " required" : ""}${disabled ? " disabled" : ""}${state === "error" ? ' aria-invalid="true"' : ""} />\n  </div>\n  <p class="${state !== "default" ? `asapn-helper asapn-helper-${state}` : "asapn-helper"}">${helperMessage}</p>\n</div>`;
 

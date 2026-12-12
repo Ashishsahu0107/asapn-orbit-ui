@@ -1,6 +1,13 @@
 import { ArrowRight, Check, Plus, Trash2 } from "lucide-react";
 import { Button } from "@asapn/react";
 import { ButtonPlayground } from "@/components/button-playground";
+import {
+  ComponentApi,
+  ComponentImport,
+  LiveComponentPreview,
+  ReusableCode,
+  UsageGuidelines,
+} from "@/components/component-documentation";
 
 export default function ButtonDocsPage() {
   return (
@@ -13,14 +20,51 @@ export default function ButtonDocsPage() {
         disabled states, and leading/trailing icons.
       </p>
 
-      <h2 id="playground">Interactive Playground</h2>
-      <p>
-        Configure variants, sizes, icons, and states below, then copy the generated React or
-        plain HTML snippet.
-      </p>
-      <div className="docs-showcase-wrap">
+      <ComponentImport code={`import { Button } from "@asapn/react";`} />
+
+      <LiveComponentPreview>
         <ButtonPlayground />
-      </div>
+      </LiveComponentPreview>
+
+      <ReusableCode
+        code={`import { useState } from "react";
+import { Button } from "@asapn/react";
+
+export default function ButtonExample() {
+  const [loading, setLoading] = useState(false);
+
+  async function handleClick() {
+    setLoading(true);
+    try {
+      await Promise.resolve();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Button variant="primary" size="md" loading={loading} onClick={handleClick}>
+      Submit
+    </Button>
+  );
+}`}
+      />
+
+      <ComponentApi>
+        <table className="component-api-table">
+          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>variant</code></td><td><code>ButtonVariant</code></td><td><code>primary</code></td><td>Semantic action appearance.</td></tr>
+            <tr><td><code>size</code></td><td><code>ButtonSize</code></td><td><code>md</code></td><td>Control height and typography.</td></tr>
+            <tr><td><code>loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Displays loading feedback and disables activation.</td></tr>
+            <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Prevents interaction.</td></tr>
+          </tbody>
+        </table>
+      </ComponentApi>
+
+      <UsageGuidelines>
+        <p>Use one primary action per area, reserve danger actions for destructive operations, and preserve loading state until the action completes.</p>
+      </UsageGuidelines>
 
       <h2 id="variants">Variants</h2>
       <p>
@@ -79,13 +123,6 @@ export default function ButtonDocsPage() {
         </Button>
       </div>
 
-      <h2 id="usage">Usage</h2>
-      <div className="docs-code">
-        <div className="docs-code-top">
-          REACT <span>tsx</span>
-        </div>
-        <code>{`import { Button } from "@asapn/react";\n\n<Button variant="primary" size="md">Get started</Button>`}</code>
-      </div>
     </article>
   );
 }

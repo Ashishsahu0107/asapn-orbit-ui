@@ -1,6 +1,13 @@
 import { Globe, Mail, Phone, Search } from "lucide-react";
 import { Input } from "@asapn/react";
 import { InputPlayground } from "@/components/input-playground";
+import {
+  ComponentApi,
+  ComponentImport,
+  LiveComponentPreview,
+  ReusableCode,
+  UsageGuidelines,
+} from "@/components/component-documentation";
 
 export default function InputDocsPage() {
   return (
@@ -13,14 +20,51 @@ export default function InputDocsPage() {
         leading/trailing icons, and built-in password visibility toggling.
       </p>
 
-      <h2 id="playground">Interactive Playground</h2>
-      <p>
-        Test input types, sizes, validation states, and accessibility attributes, then copy the
-        React or plain HTML snippet.
-      </p>
-      <div className="docs-showcase-wrap">
+      <ComponentImport code={`import { Input } from "@asapn/react";`} />
+
+      <LiveComponentPreview>
         <InputPlayground />
-      </div>
+      </LiveComponentPreview>
+
+      <ReusableCode
+        code={`import { useState } from "react";
+import { Input } from "@asapn/react";
+
+export default function InputExample() {
+  const [email, setEmail] = useState("");
+
+  return (
+    <Input
+      type="email"
+      size="md"
+      label="Email"
+      placeholder="you@asapn.dev"
+      value={email}
+      onChange={(event) => setEmail(event.target.value)}
+      helperText="We will never share your email."
+      fullWidth
+      required
+    />
+  );
+}`}
+      />
+
+      <ComponentApi>
+        <table className="component-api-table">
+          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>type</code></td><td><code>InputType</code></td><td><code>text</code></td><td>HTML input type.</td></tr>
+            <tr><td><code>size</code></td><td><code>InputSize</code></td><td><code>md</code></td><td>Control height and typography.</td></tr>
+            <tr><td><code>state</code></td><td><code>InputState</code></td><td><code>default</code></td><td>Validation appearance.</td></tr>
+            <tr><td><code>label</code></td><td><code>ReactNode</code></td><td>-</td><td>Accessible field label.</td></tr>
+            <tr><td><code>fullWidth</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Expands the field to its container.</td></tr>
+          </tbody>
+        </table>
+      </ComponentApi>
+
+      <UsageGuidelines>
+        <p>Use labels for every input, pair validation messages with <code>errorMessage</code>, and manage editable values with controlled React state.</p>
+      </UsageGuidelines>
 
       <h2 id="types">Input Types &amp; Icons</h2>
       <p>
@@ -117,13 +161,6 @@ export default function InputDocsPage() {
         />
       </div>
 
-      <h2 id="usage">Usage</h2>
-      <div className="docs-code">
-        <div className="docs-code-top">
-          REACT <span>tsx</span>
-        </div>
-        <code>{`import { Input } from "@asapn/react";\n\n<Input type="email" label="Email" placeholder="you@asapn.dev" required fullWidth />`}</code>
-      </div>
     </article>
   );
 }
