@@ -9,9 +9,9 @@
     --color-text: #f4f3fa;
     --color-text-muted: #aaa9bb;
     --color-text-subtle: #77778b;
-    --color-primary: #978aff;
-    --color-primary-strong: #a99fff;
-    --color-primary-soft: #25213e;
+    --color-primary: #2563EB;
+    --color-primary-strong: #60A5FA;
+    --color-primary-soft: rgba(37, 99, 235, 0.16);
     --color-border: #292b3a;
     --color-border-strong: #383b4f;
   }

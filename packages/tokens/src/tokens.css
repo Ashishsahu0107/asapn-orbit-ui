@@ -6,12 +6,48 @@
 :root {
   color-scheme: light;
 
+  /* Orbit color palette */
+  --orbit-text-primary: #1F2937;
+  --orbit-text-secondary: #4B5563;
+  --orbit-surface-default: #FFFFFF;
+  --orbit-surface-muted: #F9FAFB;
+  --orbit-primary: #2563EB;
+  --orbit-primary-hover: #1E40AF;
+  --orbit-primary-deep: #1D3A8A;
+  --orbit-primary-light: #3B82F6;
+  --orbit-primary-pale: #60A5FA;
+  --orbit-success: #26B25B;
+  --orbit-success-dark: #1E8E49;
+  --orbit-success-deep: #156534;
+  --orbit-success-light: #4ADE80;
+  --orbit-success-tint: #DCFCE7;
+  --orbit-warning: #F3C74D;
+  --orbit-warning-dark: #D9A826;
+  --orbit-warning-deep: #A17A10;
+  --orbit-warning-light: #FDE68A;
+  --orbit-warning-tint: #FEF3C7;
+  --orbit-error: #D02525;
+  --orbit-error-dark: #A81B1B;
+  --orbit-error-deep: #7A1212;
+  --orbit-error-light: #F87171;
+  --orbit-error-tint: #FEE2E2;
+  --orbit-info: #41A0BA;
+  --orbit-info-dark: #2E7D93;
+  --orbit-info-deep: #1E5868;
+  --orbit-info-light: #7DD3FC;
+  --orbit-info-tint: #E0F2FE;
+  --orbit-accent: #F56D0B;
+  --orbit-accent-dark: #C45305;
+  --orbit-accent-deep: #8C3702;
+  --orbit-accent-light: #FB923C;
+  --orbit-accent-tint: #FFEDD5;
+
   /* ------------------------------------------------------------------------
      Colors — Surfaces & Backgrounds
      ------------------------------------------------------------------------ */
-  --color-bg: #fbfbfd;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f5f5fa;
+  --color-bg: var(--orbit-surface-default);
+  --color-surface: var(--orbit-surface-default);
+  --color-surface-soft: var(--orbit-surface-muted);
   --color-surface-elevated: #ffffff;
   --color-header-bg: rgba(251, 251, 253, 0.82);
   --color-backdrop: rgba(13, 14, 20, 0.45);
@@ -36,21 +72,21 @@
   /* ------------------------------------------------------------------------
      Colors — Text
      ------------------------------------------------------------------------ */
-  --color-text: #171725;
-  --color-text-muted: #737386;
+  --color-text: var(--orbit-text-primary);
+  --color-text-muted: var(--orbit-text-secondary);
   --color-text-subtle: #9999a9;
   --color-text-on-primary: #ffffff;
 
   /* ------------------------------------------------------------------------
      Colors — Brand & Accent
      ------------------------------------------------------------------------ */
-  --color-primary: #7868f6;
-  --color-primary-strong: #6251e7;
-  --color-primary-soft: #f0eeff;
-  --color-primary-border: rgba(120, 104, 246, 0.25);
-  --color-primary-border-hover: rgba(120, 104, 246, 0.5);
-  --color-primary-tint: rgba(120, 104, 246, 0.09);
-  --color-primary-glow: rgba(120, 104, 246, 0.17);
+  --color-primary: var(--orbit-primary);
+  --color-primary-strong: var(--orbit-primary-hover);
+  --color-primary-soft: var(--orbit-primary-pale);
+  --color-primary-border: rgba(37, 99, 235, 0.25);
+  --color-primary-border-hover: rgba(37, 99, 235, 0.5);
+  --color-primary-tint: rgba(37, 99, 235, 0.09);
+  --color-primary-glow: rgba(37, 99, 235, 0.17);
 
   /* ------------------------------------------------------------------------
      Colors — Borders
@@ -62,29 +98,29 @@
   /* ------------------------------------------------------------------------
      Colors — Semantic & Status
      ------------------------------------------------------------------------ */
-  --color-success: #269c64;
-  --color-success-strong: #1f8253;
-  --color-success-soft: #e7f8ef;
+  --color-success: var(--orbit-success);
+  --color-success-strong: var(--orbit-success-dark);
+  --color-success-soft: var(--orbit-success-tint);
   --color-success-dot: #42be83;
   --color-text-on-success: #ffffff;
-  --color-warning: #d18a48;
-  --color-warning-soft: #fdf4eb;
+  --color-warning: var(--orbit-warning);
+  --color-warning-soft: var(--orbit-warning-tint);
   --color-text-on-warning: #ffffff;
-  --color-info: #568cda;
-  --color-info-soft: #eef4fd;
+  --color-info: var(--orbit-info);
+  --color-info-soft: var(--orbit-info-tint);
   --color-text-on-info: #ffffff;
-  --color-danger: #e05d5d;
-  --color-danger-strong: #c94848;
-  --color-danger-soft: #fdeeee;
+  --color-danger: var(--orbit-error);
+  --color-danger-strong: var(--orbit-error-dark);
+  --color-danger-soft: var(--orbit-error-tint);
   --color-text-on-danger: #ffffff;
 
   /* Showcase & Syntax Accents */
   --color-accent-emerald: #319b78;
-  --color-accent-amber: #d18a48;
+  --color-accent-amber: var(--orbit-warning);
   --color-syntax-keyword: #9176e9;
   --color-syntax-string: #329c79;
   --color-syntax-function: #568cda;
-  --color-syntax-prop: #d18a48;
+  --color-syntax-prop: var(--orbit-warning);
   --color-syntax-muted: var(--color-text-muted);
 
   /* Window Chrome */
@@ -201,8 +237,8 @@
   --shadow-md: 0 12px 35px rgba(20, 20, 50, 0.10);
   --shadow-lg: 0 15px 45px rgba(30, 25, 70, 0.05);
   --shadow-xl: 0 24px 70px rgba(29, 25, 73, 0.10);
-  --shadow-primary-sm: 0 5px 15px rgba(120, 104, 246, 0.24);
-  --shadow-primary-md: 0 8px 20px rgba(120, 104, 246, 0.22);
+  --shadow-primary-sm: 0 5px 15px rgba(37, 99, 235, 0.24);
+  --shadow-primary-md: 0 8px 20px rgba(37, 99, 235, 0.22);
 
   /* ------------------------------------------------------------------------
      Transitions & Motion
@@ -255,30 +291,30 @@
   --color-text-subtle: #77778b;
   --color-text-on-primary: #ffffff;
 
-  --color-primary: #978aff;
-  --color-primary-strong: #a99fff;
-  --color-primary-soft: #25213e;
-  --color-primary-border: rgba(151, 138, 255, 0.3);
-  --color-primary-border-hover: rgba(151, 138, 255, 0.55);
-  --color-primary-tint: rgba(151, 138, 255, 0.10);
-  --color-primary-glow: rgba(151, 138, 255, 0.18);
+  --color-primary: var(--orbit-primary);
+  --color-primary-strong: var(--orbit-primary-hover);
+  --color-primary-soft: rgba(37, 99, 235, 0.16);
+  --color-primary-border: rgba(37, 99, 235, 0.30);
+  --color-primary-border-hover: rgba(37, 99, 235, 0.55);
+  --color-primary-tint: rgba(37, 99, 235, 0.10);
+  --color-primary-glow: rgba(37, 99, 235, 0.18);
 
   --color-border: #292b3a;
   --color-border-strong: #383b4f;
 
-  --color-success: #42be83;
-  --color-success-strong: #56cf96;
-  --color-success-soft: rgba(66, 190, 131, 0.15);
+  --color-success: var(--orbit-success);
+  --color-success-strong: var(--orbit-success-dark);
+  --color-success-soft: var(--orbit-success-tint);
   --color-text-on-success: #0d0e14;
-  --color-warning: #e5a463;
-  --color-warning-soft: rgba(229, 164, 99, 0.15);
+  --color-warning: var(--orbit-warning);
+  --color-warning-soft: var(--orbit-warning-tint);
   --color-text-on-warning: #0d0e14;
-  --color-info: #75a6eb;
-  --color-info-soft: rgba(117, 166, 235, 0.15);
+  --color-info: var(--orbit-info);
+  --color-info-soft: var(--orbit-info-tint);
   --color-text-on-info: #0d0e14;
-  --color-danger: #f18e8e;
-  --color-danger-strong: #f6a4a4;
-  --color-danger-soft: rgba(241, 142, 142, 0.15);
+  --color-danger: var(--orbit-error);
+  --color-danger-strong: var(--orbit-error-dark);
+  --color-danger-soft: var(--orbit-error-tint);
   --color-text-on-danger: #0d0e14;
 
   --color-accent-emerald: #42be83;

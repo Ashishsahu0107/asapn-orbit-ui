@@ -6,6 +6,10 @@
 @import "./tokens.css";
 
 :root {
+  --asapn-text-primary: var(--orbit-text-primary);
+  --asapn-text-secondary: var(--orbit-text-secondary);
+  --asapn-surface-default: var(--orbit-surface-default);
+  --asapn-surface-muted: var(--orbit-surface-muted);
   --asapn-primary: var(--color-primary);
   --asapn-primary-strong: var(--color-primary-strong);
   --asapn-primary-soft: var(--color-primary-soft);

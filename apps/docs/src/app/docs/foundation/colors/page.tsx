@@ -2,6 +2,13 @@ import { CopyCode, TokenReference } from "@/components/token-docs";
 
 export default function ColorsPage() {
   const tokens = [
+    "--orbit-text-primary", "--orbit-text-secondary", "--orbit-surface-default", "--orbit-surface-muted",
+    "--orbit-primary", "--orbit-primary-hover", "--orbit-primary-deep", "--orbit-primary-light", "--orbit-primary-pale",
+    "--orbit-success", "--orbit-success-dark", "--orbit-success-deep", "--orbit-success-light", "--orbit-success-tint",
+    "--orbit-warning", "--orbit-warning-dark", "--orbit-warning-deep", "--orbit-warning-light", "--orbit-warning-tint",
+    "--orbit-error", "--orbit-error-dark", "--orbit-error-deep", "--orbit-error-light", "--orbit-error-tint",
+    "--orbit-info", "--orbit-info-dark", "--orbit-info-deep", "--orbit-info-light", "--orbit-info-tint",
+    "--orbit-accent", "--orbit-accent-dark", "--orbit-accent-deep", "--orbit-accent-light", "--orbit-accent-tint",
     "--color-primary", "--color-primary-strong", "--color-primary-soft",
     "--color-success", "--color-warning", "--color-info", "--color-danger",
     "--color-bg", "--color-surface", "--color-surface-soft", "--color-text",
@@ -14,7 +21,7 @@ export default function ColorsPage() {
       <p className="docs-lead">A centralized palette for brand actions, semantic states, surfaces, text, and borders across both themes.</p>
       <h2 id="color">Color Palette</h2>
       <div className="color-preview-grid">
-        {["--color-primary","--color-success","--color-warning","--color-info","--color-danger","--color-bg","--color-surface","--color-text","--color-border"].map((token) => (
+        {["--orbit-primary","--orbit-success","--orbit-warning","--orbit-error","--orbit-info","--orbit-surface-default","--orbit-surface-muted","--orbit-text-primary","--orbit-accent"].map((token) => (
           <div className="color-preview" key={token}>
             <span className="color-preview-swatch" style={{ background: `var(${token})` }} />
             <code>{token}</code>

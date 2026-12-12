@@ -40,21 +40,21 @@ test("exports typed token categories in both ESM and CommonJS", () => {
 });
 
 test("preserves consistent light and dark theme values across CSS and JS/JSON", () => {
-  assert.equal(themes.light.primary, "#7868f6");
-  assert.equal(themes.dark.primary, "#978aff");
-  assert.equal(themes.light.bg, "#fbfbfd");
+  assert.equal(themes.light.primary, "#2563EB");
+  assert.equal(themes.dark.primary, "#2563EB");
+  assert.equal(themes.light.bg, "#FFFFFF");
   assert.equal(themes.dark.bg, "#0d0e14");
 
   const json = JSON.parse(fs.readFileSync(path.join(pkgRoot, "dist/tokens.json"), "utf8"));
-  assert.equal(json.themes.light.primary, "#7868f6");
-  assert.equal(json.themes.dark.primary, "#978aff");
+  assert.equal(json.themes.light.primary, "#2563EB");
+  assert.equal(json.themes.dark.primary, "#2563EB");
 });
 
 test("emits valid CSS token entrypoints with --color-* and --asapn-* variables", () => {
   const tokensCss = fs.readFileSync(path.join(pkgRoot, "dist/tokens.css"), "utf8");
   const cssEntry = fs.readFileSync(path.join(pkgRoot, "dist/css.css"), "utf8");
 
-  assert.match(tokensCss, /--color-primary:\s*#7868f6/);
+  assert.match(tokensCss, /--orbit-primary:\s*#2563EB/);
   assert.match(tokensCss, /:root\[data-theme="dark"\]/);
   assert.match(cssEntry, /--asapn-primary:\s*var\(--color-primary\)/);
   assert.match(cssEntry, /--asapn-text-inverse:\s*var\(--color-text-on-primary\)/);
