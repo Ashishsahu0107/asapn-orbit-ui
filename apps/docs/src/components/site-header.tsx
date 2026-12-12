@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Github, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { GlobalSearch } from "@/components/global-search";
 
 const navItems = [
   { label: "Documentation", href: "/docs", matchPrefix: "/docs" },
@@ -57,6 +58,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
+          <GlobalSearch />
           <a
             className="github-link"
             href="https://github.com/Ashishsahu0107/asapn-orbit-ui"

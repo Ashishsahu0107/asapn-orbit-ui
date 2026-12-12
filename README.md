@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open https://asapn.netlify.app/
 
 ## Included in this milestone
 - Responsive ASAPN UI homepage

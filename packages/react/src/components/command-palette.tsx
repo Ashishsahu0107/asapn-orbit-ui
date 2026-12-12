@@ -339,9 +339,9 @@ export const CommandDialog = React.forwardRef<HTMLDivElement, CommandDialogProps
         nextIdx = 0;
       } else if (event.key === "End") {
         nextIdx = items.length - 1;
-      } else if (event.key === "Enter" && currentIdx !== -1) {
+      } else if (event.key === "Enter") {
         event.preventDefault();
-        items[currentIdx]?.click();
+        items[currentIdx === -1 ? 0 : currentIdx]?.click();
         return;
       }
 

@@ -4,85 +4,19 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ListTree } from "lucide-react";
-
-type NavItem = {
-  label: string;
-  href: string;
-};
-
-type NavGroup = {
-  title: string;
-  items: NavItem[];
-};
+import { sidebarGroups } from "@/lib/docs-navigation";
 
 type TocItem = {
   id: string;
   label: string;
 };
 
-const sidebarGroups: NavGroup[] = [
-  {
-    title: "GETTING STARTED",
-    items: [
-      { label: "Introduction", href: "/docs" },
-      { label: "Installation", href: "/docs/installation" },
-    ],
-  },
-  {
-    title: "FOUNDATIONS",
-    items: [
-      { label: "Foundations", href: "/docs/foundations" },
-      { label: "Customization", href: "/docs/customization" },
-      { label: "Themes", href: "/docs/themes" },
-    ],
-  },
-  {
-    title: "COMPONENTS",
-    items: [
-      { label: "Overview", href: "/docs/components" },
-      { label: "Button", href: "/docs/components/button" },
-      { label: "Input", href: "/docs/components/input" },
-      { label: "Textarea", href: "/docs/components/textarea" },
-      { label: "Select", href: "/docs/components/select" },
-      { label: "Checkbox", href: "/docs/components/checkbox" },
-      { label: "Radio", href: "/docs/components/radio" },
-      { label: "Switch", href: "/docs/components/switch" },
-      { label: "Badge", href: "/docs/components/badge" },
-      { label: "Alert", href: "/docs/components/alert" },
-      { label: "Avatar", href: "/docs/components/avatar" },
-      { label: "Card", href: "/docs/components/card" },
-      { label: "Modal", href: "/docs/components/modal" },
-      { label: "Dropdown", href: "/docs/components/dropdown" },
-      { label: "Tooltip", href: "/docs/components/tooltip" },
-      { label: "Popover", href: "/docs/components/popover" },
-      { label: "Tabs", href: "/docs/components/tabs" },
-      { label: "Accordion", href: "/docs/components/accordion" },
-      { label: "Breadcrumb", href: "/docs/components/breadcrumb" },
-      { label: "Pagination", href: "/docs/components/pagination" },
-      { label: "Progress", href: "/docs/components/progress" },
-      { label: "Skeleton", href: "/docs/components/skeleton" },
-      { label: "Spinner", href: "/docs/components/spinner" },
-      { label: "Toast", href: "/docs/components/toast" },
-      { label: "Notification Center", href: "/docs/components/notification-center" },
-      { label: "Command Palette", href: "/docs/components/command-palette" },
-      { label: "Date Picker", href: "/docs/components/date-picker" },
-      { label: "Calendar", href: "/docs/components/calendar" },
-      { label: "Time Picker", href: "/docs/components/time-picker" },
-      { label: "Slider", href: "/docs/components/slider" },
-      { label: "Toggle Group", href: "/docs/components/toggle-group" },
-      { label: "Radio Card", href: "/docs/components/radio-card" },
-      { label: "Choice Card", href: "/docs/components/choice-card" },
-      { label: "File Upload", href: "/docs/components/file-upload" },
-      { label: "Data Table", href: "/docs/components/data-table" },
-    ],
-  },
-];
-
 function isRouteActive(pathname: string, href: string): boolean {
-  if (href === "/docs" || href === "/docs/components") {
-    return pathname === href;
+  const route = href.split("#")[0];
+  if (route === "/docs" || route === "/docs/components") {
+    return pathname === route;
   }
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === route || pathname.startsWith(`${route}/`);
 }
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
@@ -158,21 +92,43 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
       >
         {sidebarGroups.map((group, groupIndex) => (
           <div key={group.title} className={groupIndex > 0 ? "sidebar-group sidebar-spaced" : "sidebar-group"}>
-            <div className="sidebar-group-title">{group.title}</div>
-            {group.items.map((item) => {
-              const isActive = isRouteActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={isActive ? "sidebar-link active" : "sidebar-link"}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setMobileNavOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            {["FOUNDATION", "EFFECTS", "BORDERS"].includes(group.title) ? (
+              <details className="sidebar-details" open>
+                <summary className="sidebar-group-title">{group.title}</summary>
+                {group.items.map((item) => {
+                  const isActive = isRouteActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={isActive ? "sidebar-link active" : "sidebar-link"}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setMobileNavOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </details>
+            ) : (
+              <>
+                <div className="sidebar-group-title">{group.title}</div>
+                {group.items.map((item) => {
+                  const isActive = isRouteActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={isActive ? "sidebar-link active" : "sidebar-link"}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setMobileNavOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </>
+            )}
           </div>
         ))}
       </aside>
